@@ -1,0 +1,72 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision - 10;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_01202670 .scope module, "tff_tb" "tff_tb" 2 2;
+ .timescale -9 -10;
+UDP_tff .udp/sequ "tff", 3, 0
+ ,"???10"
+ ,"?0r0-"
+ ,"01r01"
+ ,"11r00"
+ ,"??_0-"
+ ,"?*?0-"
+ ,"???_-";
+L_011C52F8 .udp UDP_tff, v01220CB8_0, v011C8720_0, v01220C60_0;
+v011C8720_0 .var "CLK", 0 0;
+v01220C08_0 .net "Q", 0 0, L_011C52F8; 1 drivers
+v01220C60_0 .var "RST", 0 0;
+v01220CB8_0 .var "T", 0 0;
+    .scope S_01202670;
+T_0 ;
+    %set/v v01220C60_0, 0, 1;
+    %set/v v011C8720_0, 0, 1;
+    %set/v v01220CB8_0, 0, 1;
+    %movi 8, 26, 6;
+T_0.0 %cmp/s 0, 8, 6;
+    %jmp/0xz T_0.1, 5;
+    %add 8, 1, 6;
+    %delay 50, 0;
+    %load/v 14, v011C8720_0, 1;
+    %inv 14, 1;
+    %set/v v011C8720_0, 14, 1;
+    %jmp T_0.0;
+T_0.1 ;
+    %end;
+    .thread T_0;
+    .scope S_01202670;
+T_1 ;
+    %vpi_call 2 18 "$dumpfile", "tff.vcd";
+    %vpi_call 2 19 "$dumpvars", 1'sb0, S_01202670;
+    %vpi_call 2 20 "$monitor", $time, " CLK: %b, T: %b, RST %b, Q: %b", v011C8720_0, v01220CB8_0, v01220C60_0, v01220C08_0;
+    %delay 125, 0;
+    %set/v v01220CB8_0, 1, 1;
+    %delay 175, 0;
+    %set/v v01220CB8_0, 0, 1;
+    %delay 125, 0;
+    %set/v v01220CB8_0, 1, 1;
+    %delay 70, 0;
+    %set/v v01220C60_0, 1, 1;
+    %delay 90, 0;
+    %set/v v01220C60_0, 0, 1;
+    %delay 100, 0;
+    %set/v v01220CB8_0, 0, 1;
+    %delay 50, 0;
+    %set/v v01220CB8_0, 1, 1;
+    %delay 40, 0;
+    %set/v v01220CB8_0, 0, 1;
+    %delay 10, 0;
+    %set/v v01220C60_0, 1, 1;
+    %delay 80, 0;
+    %set/v v01220C60_0, 0, 1;
+    %delay 100, 0;
+    %vpi_call 2 31 "$finish";
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "tff_tb.v";

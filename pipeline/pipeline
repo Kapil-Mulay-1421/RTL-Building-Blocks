@@ -1,0 +1,446 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_012E8838 .scope module, "pipeline_tb" "pipeline_tb" 2 1;
+ .timescale 0 0;
+v011ED1B8_0 .net "F", 15 0, L_012EE3E8; 1 drivers
+v011ECD98_0 .var "addr", 7 0;
+v011ECCE8_0 .var "clk1", 0 0;
+v011ED210_0 .var "clk2", 0 0;
+v011ED268_0 .var "dr", 4 0;
+v011ECDF0_0 .var "func", 3 0;
+v011ED2C0_0 .var/i "i", 31 0;
+v011ED000_0 .var "sr1", 4 0;
+v011ED318_0 .var "sr2", 4 0;
+S_012E8260 .scope module, "DUT" "pipeline" 2 9, 3 1, S_012E8838;
+ .timescale 0 0;
+L_012EE3E8 .functor BUFZ 16, L_011ECEF8, C4<0000000000000000>, C4<0000000000000000>, C4<0000000000000000>;
+v011C7B40_0 .alias "F", 15 0, v011ED1B8_0;
+v011C7B98_0 .var "L12_A", 15 0;
+v012EBA18_0 .var "L12_B", 15 0;
+v012EBA70_0 .var "L12_addr", 7 0;
+v012EBAC8_0 .var "L12_dr", 4 0;
+v012EC368_0 .var "L12_func", 3 0;
+v012EC3C0_0 .var "L23_Z", 15 0;
+v012EC418_0 .var "L23_addr", 7 0;
+v012E3710_0 .var "L23_dr", 4 0;
+v012E3768_0 .var "L34_Z", 15 0;
+v012E37C0_0 .var "L34_addr", 7 0;
+v011C7CC0_0 .net *"_s0", 15 0, L_011ECEF8; 1 drivers
+v011C7D18_0 .net "addr", 7 0, v011ECD98_0; 1 drivers
+v011C7D70_0 .net "clk1", 0 0, v011ECCE8_0; 1 drivers
+v011C7DC8_0 .net "clk2", 0 0, v011ED210_0; 1 drivers
+v011ED0B0_0 .net "dr", 4 0, v011ED268_0; 1 drivers
+v011ECD40_0 .net "func", 3 0, v011ECDF0_0; 1 drivers
+v011ECC90 .array "mem", 255 0, 15 0;
+v011ED108 .array "reg_bank", 31 0, 15 0;
+v011ED160_0 .net "sr1", 4 0, v011ED000_0; 1 drivers
+v011ECE48_0 .net "sr2", 4 0, v011ED318_0; 1 drivers
+E_011B2AE8 .event posedge, v011C7DC8_0;
+E_011B2C08 .event posedge, v011C7D70_0;
+L_011ECEF8 .array/port v011ECC90, v012E37C0_0;
+    .scope S_012E8260;
+T_0 ;
+    %wait E_011B2C08;
+    %ix/getv 3, v011ED160_0;
+    %load/av 8, v011ED108, 16;
+    %ix/load 0, 16, 0;
+    %assign/v0 v011C7B98_0, 0, 8;
+    %ix/getv 3, v011ECE48_0;
+    %load/av 8, v011ED108, 16;
+    %ix/load 0, 16, 0;
+    %assign/v0 v012EBA18_0, 0, 8;
+    %load/v 8, v011ED0B0_0, 5;
+    %ix/load 0, 5, 0;
+    %assign/v0 v012EBAC8_0, 0, 8;
+    %load/v 8, v011ECD40_0, 4;
+    %ix/load 0, 4, 0;
+    %assign/v0 v012EC368_0, 0, 8;
+    %load/v 8, v011C7D18_0, 8;
+    %ix/load 0, 8, 0;
+    %assign/v0 v012EBA70_0, 0, 8;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_012E8260;
+T_1 ;
+    %wait E_011B2AE8;
+    %delay 2, 0;
+    %load/v 8, v012EC368_0, 4;
+    %mov 12, 0, 1;
+    %cmpi/u 8, 0, 5;
+    %mov 8, 4, 1;
+    %jmp/0  T_1.0, 8;
+    %load/v 9, v011C7B98_0, 16;
+    %load/v 25, v012EBA18_0, 16;
+    %add 9, 25, 16;
+    %jmp/1  T_1.2, 8;
+T_1.0 ; End of true expr.
+    %load/v 25, v012EC368_0, 4;
+    %mov 29, 0, 1;
+    %cmpi/u 25, 1, 5;
+    %mov 25, 4, 1;
+    %jmp/0  T_1.3, 25;
+    %load/v 26, v011C7B98_0, 16;
+    %load/v 42, v012EBA18_0, 16;
+    %sub 26, 42, 16;
+    %jmp/1  T_1.5, 25;
+T_1.3 ; End of true expr.
+    %load/v 42, v012EC368_0, 4;
+    %mov 46, 0, 1;
+    %cmpi/u 42, 2, 5;
+    %mov 42, 4, 1;
+    %jmp/0  T_1.6, 42;
+    %load/v 43, v011C7B98_0, 16;
+    %load/v 59, v012EBA18_0, 16;
+    %mul 43, 59, 16;
+    %jmp/1  T_1.8, 42;
+T_1.6 ; End of true expr.
+    %load/v 59, v012EC368_0, 4;
+    %mov 63, 0, 1;
+    %cmpi/u 59, 3, 5;
+    %mov 59, 4, 1;
+    %jmp/0  T_1.9, 59;
+    %load/v 60, v011C7B98_0, 16;
+    %jmp/1  T_1.11, 59;
+T_1.9 ; End of true expr.
+    %load/v 76, v012EC368_0, 4;
+    %mov 80, 0, 1;
+    %cmpi/u 76, 4, 5;
+    %mov 76, 4, 1;
+    %jmp/0  T_1.12, 76;
+    %load/v 77, v012EBA18_0, 16;
+    %jmp/1  T_1.14, 76;
+T_1.12 ; End of true expr.
+    %load/v 93, v012EC368_0, 4;
+    %mov 97, 0, 1;
+    %cmpi/u 93, 5, 5;
+    %mov 93, 4, 1;
+    %jmp/0  T_1.15, 93;
+    %load/v 94, v011C7B98_0, 16;
+    %load/v 110, v012EBA18_0, 16;
+    %and 94, 110, 16;
+    %jmp/1  T_1.17, 93;
+T_1.15 ; End of true expr.
+    %load/v 110, v012EC368_0, 4;
+    %mov 114, 0, 1;
+    %cmpi/u 110, 6, 5;
+    %mov 110, 4, 1;
+    %jmp/0  T_1.18, 110;
+    %load/v 111, v011C7B98_0, 16;
+    %load/v 127, v012EBA18_0, 16;
+    %or 111, 127, 16;
+    %jmp/1  T_1.20, 110;
+T_1.18 ; End of true expr.
+    %load/v 127, v012EC368_0, 4;
+    %mov 131, 0, 1;
+    %cmpi/u 127, 7, 5;
+    %mov 127, 4, 1;
+    %jmp/0  T_1.21, 127;
+    %load/v 128, v011C7B98_0, 16;
+    %load/v 144, v012EBA18_0, 16;
+    %xor 128, 144, 16;
+    %jmp/1  T_1.23, 127;
+T_1.21 ; End of true expr.
+    %load/v 144, v012EC368_0, 4;
+    %mov 148, 0, 2;
+    %cmpi/u 144, 8, 6;
+    %mov 144, 4, 1;
+    %jmp/0  T_1.24, 144;
+    %load/v 145, v011C7B98_0, 16;
+    %inv 145, 16;
+    %addi 145, 1, 16;
+    %jmp/1  T_1.26, 144;
+T_1.24 ; End of true expr.
+    %load/v 161, v012EC368_0, 4;
+    %mov 165, 0, 2;
+    %cmpi/u 161, 9, 6;
+    %mov 161, 4, 1;
+    %jmp/0  T_1.27, 161;
+    %load/v 162, v012EBA18_0, 16;
+    %inv 162, 16;
+    %addi 162, 1, 16;
+    %jmp/1  T_1.29, 161;
+T_1.27 ; End of true expr.
+    %load/v 178, v012EC368_0, 4;
+    %mov 182, 0, 2;
+    %cmpi/u 178, 10, 6;
+    %mov 178, 4, 1;
+    %jmp/0  T_1.30, 178;
+    %load/v 179, v011C7B98_0, 16;
+    %ix/load 0, 1, 0;
+    %mov 4, 0, 1;
+    %shiftr/i0  179, 16;
+    %jmp/1  T_1.32, 178;
+T_1.30 ; End of true expr.
+    %load/v 195, v012EC368_0, 4;
+    %mov 199, 0, 2;
+    %cmpi/u 195, 11, 6;
+    %mov 195, 4, 1;
+    %jmp/0  T_1.33, 195;
+    %load/v 196, v011C7B98_0, 16;
+    %ix/load 0, 1, 0;
+    %mov 4, 0, 1;
+    %shiftl/i0  196, 16;
+    %jmp/1  T_1.35, 195;
+T_1.33 ; End of true expr.
+    %jmp/0  T_1.34, 195;
+ ; End of false expr.
+    %blend  196, 2, 16; Condition unknown.
+    %jmp  T_1.35;
+T_1.34 ;
+    %mov 196, 2, 16; Return false value
+T_1.35 ;
+    %jmp/0  T_1.31, 178;
+ ; End of false expr.
+    %blend  179, 196, 16; Condition unknown.
+    %jmp  T_1.32;
+T_1.31 ;
+    %mov 179, 196, 16; Return false value
+T_1.32 ;
+    %jmp/0  T_1.28, 161;
+ ; End of false expr.
+    %blend  162, 179, 16; Condition unknown.
+    %jmp  T_1.29;
+T_1.28 ;
+    %mov 162, 179, 16; Return false value
+T_1.29 ;
+    %jmp/0  T_1.25, 144;
+ ; End of false expr.
+    %blend  145, 162, 16; Condition unknown.
+    %jmp  T_1.26;
+T_1.25 ;
+    %mov 145, 162, 16; Return false value
+T_1.26 ;
+    %jmp/0  T_1.22, 127;
+ ; End of false expr.
+    %blend  128, 145, 16; Condition unknown.
+    %jmp  T_1.23;
+T_1.22 ;
+    %mov 128, 145, 16; Return false value
+T_1.23 ;
+    %jmp/0  T_1.19, 110;
+ ; End of false expr.
+    %blend  111, 128, 16; Condition unknown.
+    %jmp  T_1.20;
+T_1.19 ;
+    %mov 111, 128, 16; Return false value
+T_1.20 ;
+    %jmp/0  T_1.16, 93;
+ ; End of false expr.
+    %blend  94, 111, 16; Condition unknown.
+    %jmp  T_1.17;
+T_1.16 ;
+    %mov 94, 111, 16; Return false value
+T_1.17 ;
+    %jmp/0  T_1.13, 76;
+ ; End of false expr.
+    %blend  77, 94, 16; Condition unknown.
+    %jmp  T_1.14;
+T_1.13 ;
+    %mov 77, 94, 16; Return false value
+T_1.14 ;
+    %jmp/0  T_1.10, 59;
+ ; End of false expr.
+    %blend  60, 77, 16; Condition unknown.
+    %jmp  T_1.11;
+T_1.10 ;
+    %mov 60, 77, 16; Return false value
+T_1.11 ;
+    %jmp/0  T_1.7, 42;
+ ; End of false expr.
+    %blend  43, 60, 16; Condition unknown.
+    %jmp  T_1.8;
+T_1.7 ;
+    %mov 43, 60, 16; Return false value
+T_1.8 ;
+    %jmp/0  T_1.4, 25;
+ ; End of false expr.
+    %blend  26, 43, 16; Condition unknown.
+    %jmp  T_1.5;
+T_1.4 ;
+    %mov 26, 43, 16; Return false value
+T_1.5 ;
+    %jmp/0  T_1.1, 8;
+ ; End of false expr.
+    %blend  9, 26, 16; Condition unknown.
+    %jmp  T_1.2;
+T_1.1 ;
+    %mov 9, 26, 16; Return false value
+T_1.2 ;
+    %ix/load 0, 16, 0;
+    %assign/v0 v012EC3C0_0, 0, 9;
+    %load/v 8, v012EBAC8_0, 5;
+    %ix/load 0, 5, 0;
+    %assign/v0 v012E3710_0, 0, 8;
+    %load/v 8, v012EBA70_0, 8;
+    %ix/load 0, 8, 0;
+    %assign/v0 v012EC418_0, 0, 8;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_012E8260;
+T_2 ;
+    %wait E_011B2C08;
+    %load/v 8, v012EC3C0_0, 16;
+    %ix/getv 3, v012E3710_0;
+    %jmp/1 t_0, 4;
+    %ix/load 0, 16, 0; word width
+    %ix/load 1, 0, 0; part off
+    %assign/av v011ED108, 0, 8;
+t_0 ;
+    %load/v 8, v012EC3C0_0, 16;
+    %ix/load 0, 16, 0;
+    %assign/v0 v012E3768_0, 0, 8;
+    %load/v 8, v012EC418_0, 8;
+    %ix/load 0, 8, 0;
+    %assign/v0 v012E37C0_0, 0, 8;
+    %jmp T_2;
+    .thread T_2;
+    .scope S_012E8260;
+T_3 ;
+    %wait E_011B2AE8;
+    %load/v 8, v012E3768_0, 16;
+    %ix/getv 3, v012E37C0_0;
+    %jmp/1 t_1, 4;
+    %ix/load 0, 16, 0; word width
+    %ix/load 1, 0, 0; part off
+    %assign/av v011ECC90, 0, 8;
+t_1 ;
+    %jmp T_3;
+    .thread T_3;
+    .scope S_012E8838;
+T_4 ;
+    %set/v v011ED2C0_0, 0, 32;
+T_4.0 ;
+    %load/v 8, v011ED2C0_0, 32;
+   %cmpi/s 8, 32, 32;
+    %jmp/0xz T_4.1, 5;
+    %load/v 8, v011ED2C0_0, 32;
+    %ix/getv/s 3, v011ED2C0_0;
+   %jmp/1 t_2, 4;
+   %ix/load 1, 0, 0;
+   %set/av v011ED108, 8, 16;
+t_2 ;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v011ED2C0_0, 32;
+    %set/v v011ED2C0_0, 8, 32;
+    %jmp T_4.0;
+T_4.1 ;
+    %end;
+    .thread T_4;
+    .scope S_012E8838;
+T_5 ;
+    %set/v v011ECCE8_0, 0, 1;
+    %set/v v011ED210_0, 0, 1;
+    %movi 8, 15, 5;
+T_5.0 %cmp/s 0, 8, 5;
+    %jmp/0xz T_5.1, 5;
+    %add 8, 1, 5;
+    %delay 5, 0;
+    %set/v v011ECCE8_0, 1, 1;
+    %delay 5, 0;
+    %set/v v011ECCE8_0, 0, 1;
+    %delay 5, 0;
+    %set/v v011ED210_0, 1, 1;
+    %delay 5, 0;
+    %set/v v011ED210_0, 0, 1;
+    %jmp T_5.0;
+T_5.1 ;
+    %end;
+    .thread T_5;
+    .scope S_012E8838;
+T_6 ;
+    %delay 3, 0;
+    %movi 8, 3, 5;
+    %set/v v011ED000_0, 8, 5;
+    %movi 8, 5, 5;
+    %set/v v011ED318_0, 8, 5;
+    %movi 8, 10, 5;
+    %set/v v011ED268_0, 8, 5;
+    %set/v v011ECDF0_0, 0, 4;
+    %movi 8, 125, 8;
+    %set/v v011ECD98_0, 8, 8;
+    %delay 20, 0;
+    %movi 8, 3, 5;
+    %set/v v011ED000_0, 8, 5;
+    %movi 8, 8, 5;
+    %set/v v011ED318_0, 8, 5;
+    %movi 8, 12, 5;
+    %set/v v011ED268_0, 8, 5;
+    %movi 8, 2, 4;
+    %set/v v011ECDF0_0, 8, 4;
+    %movi 8, 126, 8;
+    %set/v v011ECD98_0, 8, 8;
+    %delay 20, 0;
+    %movi 8, 10, 5;
+    %set/v v011ED000_0, 8, 5;
+    %movi 8, 5, 5;
+    %set/v v011ED318_0, 8, 5;
+    %movi 8, 14, 5;
+    %set/v v011ED268_0, 8, 5;
+    %movi 8, 1, 4;
+    %set/v v011ECDF0_0, 8, 4;
+    %movi 8, 128, 8;
+    %set/v v011ECD98_0, 8, 8;
+    %delay 20, 0;
+    %movi 8, 7, 5;
+    %set/v v011ED000_0, 8, 5;
+    %movi 8, 3, 5;
+    %set/v v011ED318_0, 8, 5;
+    %movi 8, 13, 5;
+    %set/v v011ED268_0, 8, 5;
+    %movi 8, 11, 4;
+    %set/v v011ECDF0_0, 8, 4;
+    %movi 12, 127, 8;
+    %set/v v011ECD98_0, 12, 8;
+    %delay 20, 0;
+    %movi 8, 10, 5;
+    %set/v v011ED000_0, 8, 5;
+    %movi 8, 5, 5;
+    %set/v v011ED318_0, 8, 5;
+    %movi 8, 15, 5;
+    %set/v v011ED268_0, 8, 5;
+    %movi 8, 1, 4;
+    %set/v v011ECDF0_0, 8, 4;
+    %movi 8, 129, 8;
+    %set/v v011ECD98_0, 8, 8;
+    %delay 20, 0;
+    %movi 8, 12, 5;
+    %set/v v011ED000_0, 8, 5;
+    %movi 8, 13, 5;
+    %set/v v011ED318_0, 8, 5;
+    %movi 8, 16, 5;
+    %set/v v011ED268_0, 8, 5;
+    %set/v v011ECDF0_0, 0, 4;
+    %movi 13, 130, 8;
+    %set/v v011ECD98_0, 13, 8;
+    %delay 60, 0;
+    %movi 8, 125, 32;
+    %set/v v011ED2C0_0, 8, 32;
+T_6.0 ;
+    %load/v 8, v011ED2C0_0, 32;
+   %cmpi/s 8, 131, 32;
+    %jmp/0xz T_6.1, 5;
+    %vpi_call 2 37 "$display", "Mem[%3d]: %5d", v011ED2C0_0, &A<v011ECC90, v011ED2C0_0 >;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v011ED2C0_0, 32;
+    %set/v v011ED2C0_0, 8, 32;
+    %jmp T_6.0;
+T_6.1 ;
+    %end;
+    .thread T_6;
+    .scope S_012E8838;
+T_7 ;
+    %vpi_call 2 42 "$dumpfile", "pipeline.vcd";
+    %vpi_call 2 43 "$dumpvars", 1'sb0, S_012E8838;
+    %vpi_call 2 44 "$monitor", $time, " F: %5d", v011ED1B8_0;
+    %end;
+    .thread T_7;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    ".\pipeline_tb.v";
+    ".\pipeline.v";

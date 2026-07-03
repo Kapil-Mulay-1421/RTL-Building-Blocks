@@ -1,0 +1,442 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_01207700 .scope module, "RCAtest" "RCAtest" 2 1;
+ .timescale 0 0;
+P_01206734 .param/l "N" 2 2, +C4<010000>;
+v01240748_0 .var "CIN", 0 0;
+v012407A0_0 .net "COUT", 0 0, L_01243C58; 1 drivers
+v01241908_0 .var "X", 15 0;
+v012415F0_0 .var "Y", 15 0;
+RS_0120DE7C/0/0 .resolv tri, L_01241960, L_01241A10, L_01241330, L_01240E60;
+RS_0120DE7C/0/4 .resolv tri, L_01241438, L_01240B48, L_01240CA8, L_01240FC0;
+RS_0120DE7C/0/8 .resolv tri, L_01244700, L_012443E8, L_01244288, L_012441D8;
+RS_0120DE7C/0/12 .resolv tri, L_012438E8, L_01243E10, L_01244020, L_01243890;
+RS_0120DE7C .resolv tri, RS_0120DE7C/0/0, RS_0120DE7C/0/4, RS_0120DE7C/0/8, RS_0120DE7C/0/12;
+v01241750_0 .net8 "Z", 15 0, RS_0120DE7C; 16 drivers
+S_012074E0 .scope module, "DUT" "RCA" 2 7, 3 1, S_01207700;
+ .timescale 0 0;
+P_012067D4 .param/l "N" 3 2, +C4<010000>;
+L_01246140 .functor BUFZ 1, v01240748_0, C4<0>, C4<0>, C4<0>;
+v012408A8_0 .net *"_s115", 0 0, L_01246140; 1 drivers
+RS_0120DE04/0/0 .resolv tri, L_012416F8, L_01241598, L_012410C8, L_01241120;
+RS_0120DE04/0/4 .resolv tri, L_01241490, L_01240BA0, L_01240D58, L_01241018;
+RS_0120DE04/0/8 .resolv tri, L_012442E0, L_012445A0, L_012445F8, L_01243AA0;
+RS_0120DE04/0/12 .resolv tri, L_01243DB8, L_012439F0, L_01243F70, L_01243FC8;
+RS_0120DE04/0/16 .resolv tri, L_01244078, C4<zzzzzzzzzzzzzzzzz>, C4<zzzzzzzzzzzzzzzzz>, C4<zzzzzzzzzzzzzzzzz>;
+RS_0120DE04/1/0 .resolv tri, RS_0120DE04/0/0, RS_0120DE04/0/4, RS_0120DE04/0/8, RS_0120DE04/0/12;
+RS_0120DE04/1/4 .resolv tri, RS_0120DE04/0/16, C4<zzzzzzzzzzzzzzzzz>, C4<zzzzzzzzzzzzzzzzz>, C4<zzzzzzzzzzzzzzzzz>;
+RS_0120DE04 .resolv tri, RS_0120DE04/1/0, RS_0120DE04/1/4, C4<zzzzzzzzzzzzzzzzz>, C4<zzzzzzzzzzzzzzzzz>;
+v01240900_0 .net8 "c", 16 0, RS_0120DE04; 17 drivers
+v01240A08_0 .net "cin", 0 0, v01240748_0; 1 drivers
+v01240590_0 .alias "cout", 0 0, v012407A0_0;
+v01240698_0 .net "x", 15 0, v01241908_0; 1 drivers
+v012406F0_0 .net "y", 15 0, v012415F0_0; 1 drivers
+v012405E8_0 .alias "z", 15 0, v01241750_0;
+L_01241858 .part v01241908_0, 0, 1;
+L_012418B0 .part v012415F0_0, 0, 1;
+L_01241800 .part RS_0120DE04, 0, 1;
+L_01241960 .part/pv L_011F9CD8, 0, 1, 16;
+L_012416F8 .part/pv L_0120B478, 1, 1, 17;
+L_012417A8 .part v01241908_0, 1, 1;
+L_012416A0 .part v012415F0_0, 1, 1;
+L_012419B8 .part RS_0120DE04, 1, 1;
+L_01241A10 .part/pv L_01241B40, 1, 1, 16;
+L_01241598 .part/pv L_01241C20, 2, 1, 17;
+L_01241648 .part v01241908_0, 2, 1;
+L_01241388 .part v012415F0_0, 2, 1;
+L_01240AF0 .part RS_0120DE04, 2, 1;
+L_01241330 .part/pv L_01242340, 2, 1, 16;
+L_012410C8 .part/pv L_01242148, 3, 1, 17;
+L_012413E0 .part v01241908_0, 3, 1;
+L_01240F10 .part v012415F0_0, 3, 1;
+L_012414E8 .part RS_0120DE04, 3, 1;
+L_01240E60 .part/pv L_01241FC0, 3, 1, 16;
+L_01241120 .part/pv L_012424C8, 4, 1, 17;
+L_01241070 .part v01241908_0, 4, 1;
+L_01240F68 .part v012415F0_0, 4, 1;
+L_01241540 .part RS_0120DE04, 4, 1;
+L_01241438 .part/pv L_012423B0, 4, 1, 16;
+L_01241490 .part/pv L_01241D00, 5, 1, 17;
+L_01240A98 .part v01241908_0, 5, 1;
+L_01241178 .part v012415F0_0, 5, 1;
+L_01241228 .part RS_0120DE04, 5, 1;
+L_01240B48 .part/pv L_01242800, 5, 1, 16;
+L_01240BA0 .part/pv L_01242988, 6, 1, 17;
+L_01240C50 .part v01241908_0, 6, 1;
+L_01240D00 .part v012415F0_0, 6, 1;
+L_01240BF8 .part RS_0120DE04, 6, 1;
+L_01240CA8 .part/pv L_01242B10, 6, 1, 16;
+L_01240D58 .part/pv L_01242870, 7, 1, 17;
+L_01240DB0 .part v01241908_0, 7, 1;
+L_01240E08 .part v012415F0_0, 7, 1;
+L_01240EB8 .part RS_0120DE04, 7, 1;
+L_01240FC0 .part/pv L_01242950, 7, 1, 16;
+L_01241018 .part/pv L_01243680, 8, 1, 17;
+L_012411D0 .part v01241908_0, 8, 1;
+L_01241280 .part v012415F0_0, 8, 1;
+L_012412D8 .part RS_0120DE04, 8, 1;
+L_01244700 .part/pv L_012434C0, 8, 1, 16;
+L_012442E0 .part/pv L_012433E0, 9, 1, 17;
+L_01244338 .part v01241908_0, 9, 1;
+L_01244548 .part v012415F0_0, 9, 1;
+L_012444F0 .part RS_0120DE04, 9, 1;
+L_012443E8 .part/pv L_01243140, 9, 1, 16;
+L_012445A0 .part/pv L_01243108, 10, 1, 17;
+L_01244440 .part v01241908_0, 10, 1;
+L_01244390 .part v012415F0_0, 10, 1;
+L_01244498 .part RS_0120DE04, 10, 1;
+L_01244288 .part/pv L_01243290, 10, 1, 16;
+L_012445F8 .part/pv L_01244CD0, 11, 1, 17;
+L_01244650 .part v01241908_0, 11, 1;
+L_012446A8 .part v012415F0_0, 11, 1;
+L_01243C00 .part RS_0120DE04, 11, 1;
+L_012441D8 .part/pv L_01244E20, 11, 1, 16;
+L_01243AA0 .part/pv L_012447C8, 12, 1, 17;
+L_01243940 .part v01241908_0, 12, 1;
+L_01243AF8 .part v012415F0_0, 12, 1;
+L_01244180 .part RS_0120DE04, 12, 1;
+L_012438E8 .part/pv L_01244988, 12, 1, 16;
+L_01243DB8 .part/pv L_01244B10, 13, 1, 17;
+L_01243E68 .part v01241908_0, 13, 1;
+L_012440D0 .part v012415F0_0, 13, 1;
+L_01243EC0 .part RS_0120DE04, 13, 1;
+L_01243E10 .part/pv L_01244F98, 13, 1, 16;
+L_012439F0 .part/pv L_01245318, 14, 1, 17;
+L_01244128 .part v01241908_0, 14, 1;
+L_01243998 .part v012415F0_0, 14, 1;
+L_01243F18 .part RS_0120DE04, 14, 1;
+L_01244020 .part/pv L_01245190, 14, 1, 16;
+L_01243F70 .part/pv L_01245158, 15, 1, 17;
+L_01244230 .part v01241908_0, 15, 1;
+L_01243788 .part v012415F0_0, 15, 1;
+L_01243D60 .part RS_0120DE04, 15, 1;
+L_01243890 .part/pv L_012452A8, 15, 1, 16;
+L_01243FC8 .part/pv L_01245FF0, 16, 1, 17;
+L_01244078 .part/pv L_01246140, 0, 1, 17;
+L_01243C58 .part RS_0120DE04, 16, 1;
+S_012085E0 .scope generate, "FAs[0]" "FAs[0]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206914 .param/l "i" 3 13, +C4<00>;
+S_01208668 .scope module, "F" "FA" 3 15, 4 1, S_012085E0;
+ .timescale 0 0;
+L_011FA0A8 .functor XOR 1, L_01241858, L_012418B0, C4<0>, C4<0>;
+L_011F9CD8 .functor XOR 1, L_011FA0A8, L_01241800, C4<0>, C4<0>;
+L_01203810 .functor AND 1, L_011FA0A8, L_01241800, C4<1>, C4<1>;
+L_011FDBE0 .functor AND 1, L_01241858, L_012418B0, C4<1>, C4<1>;
+L_0120B478 .functor OR 1, L_01203810, L_011FDBE0, C4<0>, C4<0>;
+v0123FE00_0 .net "cin", 0 0, L_01241800; 1 drivers
+v0123FE58_0 .net "cout", 0 0, L_0120B478; 1 drivers
+v0123FF60_0 .net "t1", 0 0, L_011FA0A8; 1 drivers
+v01240640_0 .net "t2", 0 0, L_01203810; 1 drivers
+v012407F8_0 .net "t3", 0 0, L_011FDBE0; 1 drivers
+v01240958_0 .net "x", 0 0, L_01241858; 1 drivers
+v012409B0_0 .net "y", 0 0, L_012418B0; 1 drivers
+v01240850_0 .net "z", 0 0, L_011F9CD8; 1 drivers
+S_012082B0 .scope generate, "FAs[1]" "FAs[1]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_012068F4 .param/l "i" 3 13, +C4<01>;
+S_01208DD8 .scope module, "F" "FA" 3 15, 4 1, S_012082B0;
+ .timescale 0 0;
+L_01241A98 .functor XOR 1, L_012417A8, L_012416A0, C4<0>, C4<0>;
+L_01241B40 .functor XOR 1, L_01241A98, L_012419B8, C4<0>, C4<0>;
+L_01241AD0 .functor AND 1, L_01241A98, L_012419B8, C4<1>, C4<1>;
+L_01241BB0 .functor AND 1, L_012417A8, L_012416A0, C4<1>, C4<1>;
+L_01241C20 .functor OR 1, L_01241AD0, L_01241BB0, C4<0>, C4<0>;
+v012404E0_0 .net "cin", 0 0, L_012419B8; 1 drivers
+v01240538_0 .net "cout", 0 0, L_01241C20; 1 drivers
+v0123FA90_0 .net "t1", 0 0, L_01241A98; 1 drivers
+v0123FAE8_0 .net "t2", 0 0, L_01241AD0; 1 drivers
+v0123FBF0_0 .net "t3", 0 0, L_01241BB0; 1 drivers
+v0123FC48_0 .net "x", 0 0, L_012417A8; 1 drivers
+v0123FD50_0 .net "y", 0 0, L_012416A0; 1 drivers
+v0123FDA8_0 .net "z", 0 0, L_01241B40; 1 drivers
+S_01207DE8 .scope generate, "FAs[2]" "FAs[2]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206A74 .param/l "i" 3 13, +C4<010>;
+S_012075F0 .scope module, "F" "FA" 3 15, 4 1, S_01207DE8;
+ .timescale 0 0;
+L_012425A8 .functor XOR 1, L_01241648, L_01241388, C4<0>, C4<0>;
+L_01242340 .functor XOR 1, L_012425A8, L_01240AF0, C4<0>, C4<0>;
+L_01242458 .functor AND 1, L_012425A8, L_01240AF0, C4<1>, C4<1>;
+L_01241EA8 .functor AND 1, L_01241648, L_01241388, C4<1>, C4<1>;
+L_01242148 .functor OR 1, L_01242458, L_01241EA8, C4<0>, C4<0>;
+v01240170_0 .net "cin", 0 0, L_01240AF0; 1 drivers
+v0123FEB0_0 .net "cout", 0 0, L_01242148; 1 drivers
+v0123FB40_0 .net "t1", 0 0, L_012425A8; 1 drivers
+v01240220_0 .net "t2", 0 0, L_01242458; 1 drivers
+v01240278_0 .net "t3", 0 0, L_01241EA8; 1 drivers
+v012402D0_0 .net "x", 0 0, L_01241648; 1 drivers
+v0123FF08_0 .net "y", 0 0, L_01241388; 1 drivers
+v01240380_0 .net "z", 0 0, L_01242340; 1 drivers
+S_01207920 .scope generate, "FAs[3]" "FAs[3]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206AD4 .param/l "i" 3 13, +C4<011>;
+S_01207898 .scope module, "F" "FA" 3 15, 4 1, S_01207920;
+ .timescale 0 0;
+L_01242420 .functor XOR 1, L_012413E0, L_01240F10, C4<0>, C4<0>;
+L_01241FC0 .functor XOR 1, L_01242420, L_012414E8, C4<0>, C4<0>;
+L_01242538 .functor AND 1, L_01242420, L_012414E8, C4<1>, C4<1>;
+L_01242030 .functor AND 1, L_012413E0, L_01240F10, C4<1>, C4<1>;
+L_012424C8 .functor OR 1, L_01242538, L_01242030, C4<0>, C4<0>;
+v01240118_0 .net "cin", 0 0, L_012414E8; 1 drivers
+v0123FB98_0 .net "cout", 0 0, L_012424C8; 1 drivers
+v0123FCF8_0 .net "t1", 0 0, L_01242420; 1 drivers
+v01240488_0 .net "t2", 0 0, L_01242538; 1 drivers
+v0123FCA0_0 .net "t3", 0 0, L_01242030; 1 drivers
+v0123FFB8_0 .net "x", 0 0, L_012413E0; 1 drivers
+v012401C8_0 .net "y", 0 0, L_01240F10; 1 drivers
+v01240328_0 .net "z", 0 0, L_01241FC0; 1 drivers
+S_01207A30 .scope generate, "FAs[4]" "FAs[4]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206514 .param/l "i" 3 13, +C4<0100>;
+S_01207678 .scope module, "F" "FA" 3 15, 4 1, S_01207A30;
+ .timescale 0 0;
+L_01242180 .functor XOR 1, L_01241070, L_01240F68, C4<0>, C4<0>;
+L_012423B0 .functor XOR 1, L_01242180, L_01241540, C4<0>, C4<0>;
+L_01242110 .functor AND 1, L_01242180, L_01241540, C4<1>, C4<1>;
+L_01242260 .functor AND 1, L_01241070, L_01240F68, C4<1>, C4<1>;
+L_01241D00 .functor OR 1, L_01242110, L_01242260, C4<0>, C4<0>;
+v0123F168_0 .net "cin", 0 0, L_01241540; 1 drivers
+v0123F218_0 .net "cout", 0 0, L_01241D00; 1 drivers
+v0123F270_0 .net "t1", 0 0, L_01242180; 1 drivers
+v01240068_0 .net "t2", 0 0, L_01242110; 1 drivers
+v012403D8_0 .net "t3", 0 0, L_01242260; 1 drivers
+v01240430_0 .net "x", 0 0, L_01241070; 1 drivers
+v01240010_0 .net "y", 0 0, L_01240F68; 1 drivers
+v012400C0_0 .net "z", 0 0, L_012423B0; 1 drivers
+S_01207F80 .scope generate, "FAs[5]" "FAs[5]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206714 .param/l "i" 3 13, +C4<0101>;
+S_01207348 .scope module, "F" "FA" 3 15, 4 1, S_01207F80;
+ .timescale 0 0;
+L_012426E8 .functor XOR 1, L_01240A98, L_01241178, C4<0>, C4<0>;
+L_01242800 .functor XOR 1, L_012426E8, L_01241228, C4<0>, C4<0>;
+L_01242AA0 .functor AND 1, L_012426E8, L_01241228, C4<1>, C4<1>;
+L_01242BF0 .functor AND 1, L_01240A98, L_01241178, C4<1>, C4<1>;
+L_01242988 .functor OR 1, L_01242AA0, L_01242BF0, C4<0>, C4<0>;
+v0123EEA8_0 .net "cin", 0 0, L_01241228; 1 drivers
+v0123EB38_0 .net "cout", 0 0, L_01242988; 1 drivers
+v0123EF58_0 .net "t1", 0 0, L_012426E8; 1 drivers
+v0123F110_0 .net "t2", 0 0, L_01242AA0; 1 drivers
+v0123EFB0_0 .net "t3", 0 0, L_01242BF0; 1 drivers
+v0123F008_0 .net "x", 0 0, L_01240A98; 1 drivers
+v0123F060_0 .net "y", 0 0, L_01241178; 1 drivers
+v0123F0B8_0 .net "z", 0 0, L_01242800; 1 drivers
+S_012071B0 .scope generate, "FAs[6]" "FAs[6]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206474 .param/l "i" 3 13, +C4<0110>;
+S_01207458 .scope module, "F" "FA" 3 15, 4 1, S_012071B0;
+ .timescale 0 0;
+L_012426B0 .functor XOR 1, L_01240C50, L_01240D00, C4<0>, C4<0>;
+L_01242B10 .functor XOR 1, L_012426B0, L_01240BF8, C4<0>, C4<0>;
+L_01242BB8 .functor AND 1, L_012426B0, L_01240BF8, C4<1>, C4<1>;
+L_01242790 .functor AND 1, L_01240C50, L_01240D00, C4<1>, C4<1>;
+L_01242870 .functor OR 1, L_01242BB8, L_01242790, C4<0>, C4<0>;
+v0123F530_0 .net "cin", 0 0, L_01240BF8; 1 drivers
+v0123F1C0_0 .net "cout", 0 0, L_01242870; 1 drivers
+v0123EC98_0 .net "t1", 0 0, L_012426B0; 1 drivers
+v0123ECF0_0 .net "t2", 0 0, L_01242BB8; 1 drivers
+v0123EB90_0 .net "t3", 0 0, L_01242790; 1 drivers
+v0123EE50_0 .net "x", 0 0, L_01240C50; 1 drivers
+v0123EBE8_0 .net "y", 0 0, L_01240D00; 1 drivers
+v0123ED48_0 .net "z", 0 0, L_01242B10; 1 drivers
+S_01207C50 .scope generate, "FAs[7]" "FAs[7]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206634 .param/l "i" 3 13, +C4<0111>;
+S_01207CD8 .scope module, "F" "FA" 3 15, 4 1, S_01207C50;
+ .timescale 0 0;
+L_01242918 .functor XOR 1, L_01240DB0, L_01240E08, C4<0>, C4<0>;
+L_01242950 .functor XOR 1, L_01242918, L_01240EB8, C4<0>, C4<0>;
+L_01242A30 .functor AND 1, L_01242918, L_01240EB8, C4<1>, C4<1>;
+L_01242E20 .functor AND 1, L_01240DB0, L_01240E08, C4<1>, C4<1>;
+L_01243680 .functor OR 1, L_01242A30, L_01242E20, C4<0>, C4<0>;
+v0123F428_0 .net "cin", 0 0, L_01240EB8; 1 drivers
+v0123F320_0 .net "cout", 0 0, L_01243680; 1 drivers
+v0123EF00_0 .net "t1", 0 0, L_01242918; 1 drivers
+v0123F378_0 .net "t2", 0 0, L_01242A30; 1 drivers
+v0123EDA0_0 .net "t3", 0 0, L_01242E20; 1 drivers
+v0123EA88_0 .net "x", 0 0, L_01240DB0; 1 drivers
+v0123F480_0 .net "y", 0 0, L_01240E08; 1 drivers
+v0123F4D8_0 .net "z", 0 0, L_01242950; 1 drivers
+S_01207788 .scope generate, "FAs[8]" "FAs[8]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_012064F4 .param/l "i" 3 13, +C4<01000>;
+S_01207810 .scope module, "F" "FA" 3 15, 4 1, S_01207788;
+ .timescale 0 0;
+L_01242F80 .functor XOR 1, L_012411D0, L_01241280, C4<0>, C4<0>;
+L_012434C0 .functor XOR 1, L_01242F80, L_012412D8, C4<0>, C4<0>;
+L_01243098 .functor AND 1, L_01242F80, L_012412D8, C4<1>, C4<1>;
+L_012432C8 .functor AND 1, L_012411D0, L_01241280, C4<1>, C4<1>;
+L_012433E0 .functor OR 1, L_01243098, L_012432C8, C4<0>, C4<0>;
+v0123F950_0 .net "cin", 0 0, L_012412D8; 1 drivers
+v0123F9A8_0 .net "cout", 0 0, L_012433E0; 1 drivers
+v0123FA00_0 .net "t1", 0 0, L_01242F80; 1 drivers
+v0123EAE0_0 .net "t2", 0 0, L_01243098; 1 drivers
+v0123F2C8_0 .net "t3", 0 0, L_012432C8; 1 drivers
+v0123EDF8_0 .net "x", 0 0, L_012411D0; 1 drivers
+v0123EC40_0 .net "y", 0 0, L_01241280; 1 drivers
+v0123F3D0_0 .net "z", 0 0, L_012434C0; 1 drivers
+S_01207D60 .scope generate, "FAs[9]" "FAs[9]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_012064D4 .param/l "i" 3 13, +C4<01001>;
+S_012073D0 .scope module, "F" "FA" 3 15, 4 1, S_01207D60;
+ .timescale 0 0;
+L_01243418 .functor XOR 1, L_01244338, L_01244548, C4<0>, C4<0>;
+L_01243140 .functor XOR 1, L_01243418, L_012444F0, C4<0>, C4<0>;
+L_01243610 .functor AND 1, L_01243418, L_012444F0, C4<1>, C4<1>;
+L_01242FB8 .functor AND 1, L_01244338, L_01244548, C4<1>, C4<1>;
+L_01243108 .functor OR 1, L_01243610, L_01242FB8, C4<0>, C4<0>;
+v0123F7F0_0 .net "cin", 0 0, L_012444F0; 1 drivers
+v0123F588_0 .net "cout", 0 0, L_01243108; 1 drivers
+v0123F5E0_0 .net "t1", 0 0, L_01243418; 1 drivers
+v0123F848_0 .net "t2", 0 0, L_01243610; 1 drivers
+v0123F8F8_0 .net "t3", 0 0, L_01242FB8; 1 drivers
+v0123F638_0 .net "x", 0 0, L_01244338; 1 drivers
+v0123F8A0_0 .net "y", 0 0, L_01244548; 1 drivers
+v0123F690_0 .net "z", 0 0, L_01243140; 1 drivers
+S_01208090 .scope generate, "FAs[10]" "FAs[10]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206454 .param/l "i" 3 13, +C4<01010>;
+S_01207568 .scope module, "F" "FA" 3 15, 4 1, S_01208090;
+ .timescale 0 0;
+L_01243220 .functor XOR 1, L_01244440, L_01244390, C4<0>, C4<0>;
+L_01243290 .functor XOR 1, L_01243220, L_01244498, C4<0>, C4<0>;
+L_01244D78 .functor AND 1, L_01243220, L_01244498, C4<1>, C4<1>;
+L_012449C0 .functor AND 1, L_01244440, L_01244390, C4<1>, C4<1>;
+L_01244CD0 .functor OR 1, L_01244D78, L_012449C0, C4<0>, C4<0>;
+v0120AE40_0 .net "cin", 0 0, L_01244498; 1 drivers
+v0120AE98_0 .net "cout", 0 0, L_01244CD0; 1 drivers
+v0120AFA0_0 .net "t1", 0 0, L_01243220; 1 drivers
+v0120AB28_0 .net "t2", 0 0, L_01244D78; 1 drivers
+v0120AB80_0 .net "t3", 0 0, L_012449C0; 1 drivers
+v0123F6E8_0 .net "x", 0 0, L_01244440; 1 drivers
+v0123F740_0 .net "y", 0 0, L_01244390; 1 drivers
+v0123F798_0 .net "z", 0 0, L_01243290; 1 drivers
+S_012072C0 .scope generate, "FAs[11]" "FAs[11]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206434 .param/l "i" 3 13, +C4<01011>;
+S_01207018 .scope module, "F" "FA" 3 15, 4 1, S_012072C0;
+ .timescale 0 0;
+L_01244B48 .functor XOR 1, L_01244650, L_012446A8, C4<0>, C4<0>;
+L_01244E20 .functor XOR 1, L_01244B48, L_01243C00, C4<0>, C4<0>;
+L_01244BF0 .functor AND 1, L_01244B48, L_01243C00, C4<1>, C4<1>;
+L_012448A8 .functor AND 1, L_01244650, L_012446A8, C4<1>, C4<1>;
+L_012447C8 .functor OR 1, L_01244BF0, L_012448A8, C4<0>, C4<0>;
+v0120AD38_0 .net "cin", 0 0, L_01243C00; 1 drivers
+v0120ACE0_0 .net "cout", 0 0, L_012447C8; 1 drivers
+v0120ABD8_0 .net "t1", 0 0, L_01244B48; 1 drivers
+v0120AC30_0 .net "t2", 0 0, L_01244BF0; 1 drivers
+v0120AC88_0 .net "t3", 0 0, L_012448A8; 1 drivers
+v0120AF48_0 .net "x", 0 0, L_01244650; 1 drivers
+v0120AD90_0 .net "y", 0 0, L_012446A8; 1 drivers
+v0120ADE8_0 .net "z", 0 0, L_01244E20; 1 drivers
+S_01207EF8 .scope generate, "FAs[12]" "FAs[12]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_012064B4 .param/l "i" 3 13, +C4<01100>;
+S_012070A0 .scope module, "F" "FA" 3 15, 4 1, S_01207EF8;
+ .timescale 0 0;
+L_01244950 .functor XOR 1, L_01243940, L_01243AF8, C4<0>, C4<0>;
+L_01244988 .functor XOR 1, L_01244950, L_01244180, C4<0>, C4<0>;
+L_01244D40 .functor AND 1, L_01244950, L_01244180, C4<1>, C4<1>;
+L_01244A30 .functor AND 1, L_01243940, L_01243AF8, C4<1>, C4<1>;
+L_01244B10 .functor OR 1, L_01244D40, L_01244A30, C4<0>, C4<0>;
+v0120A188_0 .net "cin", 0 0, L_01244180; 1 drivers
+v0120A3F0_0 .net "cout", 0 0, L_01244B10; 1 drivers
+v0120A4A0_0 .net "t1", 0 0, L_01244950; 1 drivers
+v0120A4F8_0 .net "t2", 0 0, L_01244D40; 1 drivers
+v0120A658_0 .net "t3", 0 0, L_01244A30; 1 drivers
+v0120A600_0 .net "x", 0 0, L_01243940; 1 drivers
+v0120A5A8_0 .net "y", 0 0, L_01243AF8; 1 drivers
+v0120AEF0_0 .net "z", 0 0, L_01244988; 1 drivers
+S_01208008 .scope generate, "FAs[13]" "FAs[13]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_012066D4 .param/l "i" 3 13, +C4<01101>;
+S_01207B40 .scope module, "F" "FA" 3 15, 4 1, S_01208008;
+ .timescale 0 0;
+L_01245628 .functor XOR 1, L_01243E68, L_012440D0, C4<0>, C4<0>;
+L_01244F98 .functor XOR 1, L_01245628, L_01243EC0, C4<0>, C4<0>;
+L_012454D8 .functor AND 1, L_01245628, L_01243EC0, C4<1>, C4<1>;
+L_01245008 .functor AND 1, L_01243E68, L_012440D0, C4<1>, C4<1>;
+L_01245318 .functor OR 1, L_012454D8, L_01245008, C4<0>, C4<0>;
+v0120AA20_0 .net "cin", 0 0, L_01243EC0; 1 drivers
+v0120A028_0 .net "cout", 0 0, L_01245318; 1 drivers
+v0120A9C8_0 .net "t1", 0 0, L_01245628; 1 drivers
+v0120A0D8_0 .net "t2", 0 0, L_012454D8; 1 drivers
+v0120A290_0 .net "t3", 0 0, L_01245008; 1 drivers
+v0120A238_0 .net "x", 0 0, L_01243E68; 1 drivers
+v0120A398_0 .net "y", 0 0, L_012440D0; 1 drivers
+v0120A760_0 .net "z", 0 0, L_01244F98; 1 drivers
+S_012079A8 .scope generate, "FAs[14]" "FAs[14]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206614 .param/l "i" 3 13, +C4<01110>;
+S_01207E70 .scope module, "F" "FA" 3 15, 4 1, S_012079A8;
+ .timescale 0 0;
+L_01245238 .functor XOR 1, L_01244128, L_01243998, C4<0>, C4<0>;
+L_01245190 .functor XOR 1, L_01245238, L_01243F18, C4<0>, C4<0>;
+L_012455B8 .functor AND 1, L_01245238, L_01243F18, C4<1>, C4<1>;
+L_01245430 .functor AND 1, L_01244128, L_01243998, C4<1>, C4<1>;
+L_01245158 .functor OR 1, L_012455B8, L_01245430, C4<0>, C4<0>;
+v0120A708_0 .net "cin", 0 0, L_01243F18; 1 drivers
+v0120A8C0_0 .net "cout", 0 0, L_01245158; 1 drivers
+v0120A2E8_0 .net "t1", 0 0, L_01245238; 1 drivers
+v0120A340_0 .net "t2", 0 0, L_012455B8; 1 drivers
+v0120A970_0 .net "t3", 0 0, L_01245430; 1 drivers
+v0120A130_0 .net "x", 0 0, L_01244128; 1 drivers
+v0120AAD0_0 .net "y", 0 0, L_01243998; 1 drivers
+v0120A550_0 .net "z", 0 0, L_01245190; 1 drivers
+S_01207AB8 .scope generate, "FAs[15]" "FAs[15]" 3 13, 3 13, S_012074E0;
+ .timescale 0 0;
+P_01206654 .param/l "i" 3 13, +C4<01111>;
+S_01207BC8 .scope module, "F" "FA" 3 15, 4 1, S_01207AB8;
+ .timescale 0 0;
+L_01245270 .functor XOR 1, L_01244230, L_01243788, C4<0>, C4<0>;
+L_012452A8 .functor XOR 1, L_01245270, L_01243D60, C4<0>, C4<0>;
+L_01245660 .functor AND 1, L_01245270, L_01243D60, C4<1>, C4<1>;
+L_01245698 .functor AND 1, L_01244230, L_01243788, C4<1>, C4<1>;
+L_01245FF0 .functor OR 1, L_01245660, L_01245698, C4<0>, C4<0>;
+v0120A7B8_0 .net "cin", 0 0, L_01243D60; 1 drivers
+v0120A868_0 .net "cout", 0 0, L_01245FF0; 1 drivers
+v0120AA78_0 .net "t1", 0 0, L_01245270; 1 drivers
+v0120A448_0 .net "t2", 0 0, L_01245660; 1 drivers
+v0120A080_0 .net "t3", 0 0, L_01245698; 1 drivers
+v0120A810_0 .net "x", 0 0, L_01244230; 1 drivers
+v0120A1E0_0 .net "y", 0 0, L_01243788; 1 drivers
+v0120A6B0_0 .net "z", 0 0, L_012452A8; 1 drivers
+    .scope S_01207700;
+T_0 ;
+    %vpi_call 2 11 "$dumpfile", "rca.vcd";
+    %vpi_call 2 12 "$dumpvars", 1'sb0, S_01207700;
+    %vpi_call 2 13 "$monitor", $time, " X: %h, Y: %h, Z: %h, cin: %b, cout: %b", v01241908_0, v012415F0_0, v01241750_0, v01240748_0, v012407A0_0;
+    %delay 5, 0;
+    %movi 8, 36863, 16;
+    %set/v v01241908_0, 8, 16;
+    %movi 8, 32768, 16;
+    %set/v v012415F0_0, 8, 16;
+    %set/v v01240748_0, 0, 1;
+    %delay 5, 0;
+    %movi 8, 65534, 16;
+    %set/v v01241908_0, 8, 16;
+    %movi 8, 2, 16;
+    %set/v v012415F0_0, 8, 16;
+    %set/v v01240748_0, 1, 1;
+    %delay 5, 0;
+    %movi 8, 43690, 16;
+    %set/v v01241908_0, 8, 16;
+    %movi 8, 21845, 16;
+    %set/v v012415F0_0, 8, 16;
+    %set/v v01240748_0, 1, 1;
+    %delay 5, 0;
+    %vpi_call 2 17 "$finish";
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "RCA_tb.v";
+    "RCA.v";
+    "FA.v";

@@ -1,0 +1,852 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_0130BAF8 .scope module, "alutest" "alutest" 2 1;
+ .timescale 0 0;
+v01352A58_0 .var "X", 15 0;
+v01352168_0 .var "Y", 15 0;
+RS_013191D4 .resolv tri, L_01351F00, L_01356750, L_0135BCC0, L_01362CD0;
+v013521C0_0 .net8 "Z", 15 0, RS_013191D4; 4 drivers
+v01352320_0 .net "carry", 0 0, L_0135EEC8; 1 drivers
+v01352480_0 .net "overflow", 0 0, L_0135F9F0; 1 drivers
+v01352008_0 .net "parity", 0 0, L_013631A0; 1 drivers
+v01352A00_0 .net "sign", 0 0, L_01362C20; 1 drivers
+v01352530_0 .net "zero", 0 0, L_01362D28; 1 drivers
+S_0130B5A8 .scope module, "DUT" "alu" 2 5, 3 1, S_0130BAF8;
+ .timescale 0 0;
+L_0135F3D0 .functor AND 1, L_013631F8, L_01362F90, C4<1>, C4<1>;
+L_0135F4B0 .functor AND 1, L_0135F3D0, L_01363358, C4<1>, C4<1>;
+L_0135F670 .functor NOT 1, L_01363250, C4<0>, C4<0>, C4<0>;
+L_0135F910 .functor NOT 1, L_01363098, C4<0>, C4<0>, C4<0>;
+L_0135F6E0 .functor AND 1, L_0135F670, L_0135F910, C4<1>, C4<1>;
+L_0135F9B8 .functor AND 1, L_0135F6E0, L_013628B0, C4<1>, C4<1>;
+L_0135F9F0 .functor OR 1, L_0135F4B0, L_0135F9B8, C4<0>, C4<0>;
+v013512E8_0 .net *"_s39", 0 0, L_013631F8; 1 drivers
+v01351080_0 .net *"_s41", 0 0, L_01362F90; 1 drivers
+v013509F8_0 .net *"_s42", 0 0, L_0135F3D0; 1 drivers
+v01350DC0_0 .net *"_s45", 0 0, L_01362FE8; 1 drivers
+v01350A50_0 .net *"_s47", 0 0, L_01363358; 1 drivers
+v01351130_0 .net *"_s48", 0 0, L_0135F4B0; 1 drivers
+v013510D8_0 .net *"_s51", 0 0, L_01363250; 1 drivers
+v01351238_0 .net *"_s52", 0 0, L_0135F670; 1 drivers
+v01351188_0 .net *"_s55", 0 0, L_01363098; 1 drivers
+v01350B00_0 .net *"_s56", 0 0, L_0135F910; 1 drivers
+v01350E18_0 .net *"_s58", 0 0, L_0135F6E0; 1 drivers
+v01350AA8_0 .net *"_s61", 0 0, L_013628B0; 1 drivers
+v013511E0_0 .net *"_s62", 0 0, L_0135F9B8; 1 drivers
+v01352798 .array "c", 0 2;
+v01352798_0 .net v01352798 0, 0 0, L_01354E88; 1 drivers
+v01352798_1 .net v01352798 1, 0 0, L_013585A0; 1 drivers
+v01352798_2 .net v01352798 2, 0 0, L_0135D570; 1 drivers
+v01352740_0 .alias "carry", 0 0, v01352320_0;
+v013524D8_0 .alias "overflow", 0 0, v01352480_0;
+v013525E0_0 .alias "parity", 0 0, v01352008_0;
+v013528A0_0 .alias "sign", 0 0, v01352A00_0;
+v013528F8_0 .net "x", 15 0, v01352A58_0; 1 drivers
+v01352588_0 .net "y", 15 0, v01352168_0; 1 drivers
+v013520B8_0 .alias "z", 15 0, v013521C0_0;
+v01352110_0 .alias "zero", 0 0, v01352530_0;
+L_01351A30 .part v01352A58_0, 0, 4;
+L_01351AE0 .part v01352168_0, 0, 4;
+RS_0131900C .resolv tri, L_01351EA8, L_01351980, L_01351CF0, L_01351D48;
+L_01351F00 .part/pv RS_0131900C, 0, 4, 16;
+L_013566F8 .part v01352A58_0, 4, 4;
+L_01356648 .part v01352168_0, 4, 4;
+RS_01318814 .resolv tri, L_01356E88, L_01356540, L_01356490, L_01356598;
+L_01356750 .part/pv RS_01318814, 4, 4, 16;
+L_0135C138 .part v01352A58_0, 8, 4;
+L_0135C2F0 .part v01352168_0, 8, 4;
+RS_0131801C .resolv tri, L_0135B848, L_0135B8F8, L_0135BA58, L_0135BF28;
+L_0135BCC0 .part/pv RS_0131801C, 8, 4, 16;
+L_01363040 .part v01352A58_0, 12, 4;
+L_01362E30 .part v01352168_0, 12, 4;
+RS_01317824 .resolv tri, L_013632A8, L_01362A68, L_01362B18, L_01362BC8;
+L_01362CD0 .part/pv RS_01317824, 12, 4, 16;
+L_01362C20 .part RS_013191D4, 15, 1;
+L_01362D28 .reduce/nor RS_013191D4;
+L_013631A0 .reduce/xnor RS_013191D4;
+L_013631F8 .part v01352A58_0, 15, 1;
+L_01362F90 .part v01352168_0, 15, 1;
+L_01362FE8 .part RS_013191D4, 15, 1;
+L_01363358 .reduce/nor L_01362FE8;
+L_01363250 .part v01352A58_0, 15, 1;
+L_01363098 .part v01352168_0, 15, 1;
+L_013628B0 .part RS_013191D4, 15, 1;
+S_0130B0E0 .scope module, "A1" "adder4_lookahead" 3 16, 4 1, S_0130B5A8;
+ .timescale 0 0;
+L_012F5C40 .functor AND 1, L_01352848, L_01352218, C4<1>, C4<1>;
+L_01353888 .functor AND 1, L_01352270, L_013522C8, C4<1>, C4<1>;
+L_01353738 .functor AND 1, L_013526E8, L_013529A8, C4<1>, C4<1>;
+L_013535E8 .functor AND 1, L_01352378, L_013523D0, C4<1>, C4<1>;
+L_013536C8 .functor OR 1, L_01352690, L_01352428, C4<0>, C4<0>;
+L_01353BB8 .functor OR 1, L_01352D70, L_01352B60, C4<0>, C4<0>;
+L_01353C98 .functor OR 1, L_01353190, L_01353138, C4<0>, C4<0>;
+L_01353D78 .functor OR 1, L_01352BB8, L_01352B08, C4<0>, C4<0>;
+L_01353E58 .functor AND 1, C4<0>, L_013533A0, C4<1>, C4<1>;
+L_01353E90 .functor AND 1, L_01352C10, L_013533F8, C4<1>, C4<1>;
+L_01353BF0 .functor AND 1, C4<0>, L_01352E20, L_013531E8, C4<1>;
+L_01353AA0 .functor AND 1, L_01353450, L_01352FD8, C4<1>, C4<1>;
+L_01353F38 .functor AND 1, L_01352C68, L_01352F28, L_01352CC0, C4<1>;
+L_013539C0 .functor AND 1, C4<0>, L_01353348, L_01353240, L_01352D18;
+L_01354050 .functor AND 1, L_01352DC8, L_01352E78, C4<1>, C4<1>;
+L_01353540 .functor AND 1, L_01352F80, L_01353030, L_013530E0, C4<1>;
+L_01354B78 .functor AND 1, L_013532F0, L_01351C98, L_01351560, L_01351B90;
+L_01354E50/0/0 .functor AND 1, C4<0>, L_013516C0, L_01351C40, L_01351878;
+L_01354E50/0/4 .functor AND 1, L_013518D0, C4<1>, C4<1>, C4<1>;
+L_01354E50 .functor AND 1, L_01354E50/0/0, L_01354E50/0/4, C4<1>, C4<1>;
+L_01354948 .functor OR 1, L_01351B38, L_01353E58, C4<0>, C4<0>;
+L_01354C90 .functor OR 1, L_01351BE8, L_01353E90, L_01353BF0, C4<0>;
+L_01354CC8 .functor OR 1, L_01351FB0, L_01353AA0, L_01353F38, L_013539C0;
+L_01354E88/0/0 .functor OR 1, L_01351928, L_01354050, L_01353540, L_01354B78;
+L_01354E88/0/4 .functor OR 1, L_01354E50, C4<0>, C4<0>, C4<0>;
+L_01354E88 .functor OR 1, L_01354E88/0/0, L_01354E88/0/4, C4<0>, C4<0>;
+L_01354A60 .functor XOR 1, L_01351DF8, L_01351E50, C4<0>, C4<0>;
+L_013552D8 .functor XOR 1, L_013517C8, L_01351DA0, L_01354948, C4<0>;
+L_01355690 .functor XOR 1, L_01351770, L_01351820, L_01354C90, C4<0>;
+L_013555E8 .functor XOR 1, L_01351A88, L_013519D8, L_01354CC8, C4<0>;
+v0134B0F8_0 .net *"_s0", 0 0, L_012F5C40; 1 drivers
+v0134B150_0 .net *"_s101", 0 0, L_01351B38; 1 drivers
+v0134B1A8_0 .net *"_s103", 0 0, L_01351BE8; 1 drivers
+v0134ADE0_0 .net *"_s105", 0 0, L_01351FB0; 1 drivers
+v0134AE38_0 .net *"_s107", 0 0, L_01351928; 1 drivers
+v0134AE90_0 .net *"_s108", 0 0, L_01354A60; 1 drivers
+v0134AEE8_0 .net *"_s11", 0 0, L_013522C8; 1 drivers
+v0134FC38_0 .net *"_s111", 0 0, L_01351DF8; 1 drivers
+v0134FE48_0 .net *"_s113", 0 0, L_01351E50; 1 drivers
+v0134F450_0 .net *"_s114", 0 0, L_013552D8; 1 drivers
+v0134F3F8_0 .net *"_s117", 0 0, L_013517C8; 1 drivers
+v0134F4A8_0 .net *"_s119", 0 0, L_01351DA0; 1 drivers
+v0134F710_0 .net *"_s12", 0 0, L_01353738; 1 drivers
+v0134F7C0_0 .net *"_s120", 0 0, L_01355690; 1 drivers
+v0134F6B8_0 .net *"_s123", 0 0, L_01351770; 1 drivers
+v0134F818_0 .net *"_s125", 0 0, L_01351820; 1 drivers
+v0134F768_0 .net *"_s126", 0 0, L_013555E8; 1 drivers
+v0134F5B0_0 .net *"_s129", 0 0, L_01351A88; 1 drivers
+v0134FD98_0 .net *"_s131", 0 0, L_013519D8; 1 drivers
+v0134FB88_0 .net *"_s15", 0 0, L_013526E8; 1 drivers
+v0134F978_0 .net *"_s17", 0 0, L_013529A8; 1 drivers
+v0134F3A0_0 .net *"_s18", 0 0, L_013535E8; 1 drivers
+v0134FA28_0 .net *"_s21", 0 0, L_01352378; 1 drivers
+v0134F660_0 .net *"_s23", 0 0, L_013523D0; 1 drivers
+v0134FAD8_0 .net *"_s24", 0 0, L_013536C8; 1 drivers
+v0134FBE0_0 .net *"_s27", 0 0, L_01352690; 1 drivers
+v0134F870_0 .net *"_s29", 0 0, L_01352428; 1 drivers
+v0134FC90_0 .net *"_s3", 0 0, L_01352848; 1 drivers
+v0134FCE8_0 .net *"_s30", 0 0, L_01353BB8; 1 drivers
+v0134F9D0_0 .net *"_s33", 0 0, L_01352D70; 1 drivers
+v0134FA80_0 .net *"_s35", 0 0, L_01352B60; 1 drivers
+v0134FD40_0 .net *"_s36", 0 0, L_01353C98; 1 drivers
+v0134F8C8_0 .net *"_s39", 0 0, L_01353190; 1 drivers
+v0134F608_0 .net *"_s41", 0 0, L_01353138; 1 drivers
+v0134F500_0 .net *"_s42", 0 0, L_01353D78; 1 drivers
+v0134F920_0 .net *"_s45", 0 0, L_01352BB8; 1 drivers
+v0134FB30_0 .net *"_s47", 0 0, L_01352B08; 1 drivers
+v0134FDF0_0 .net *"_s49", 0 0, L_013533A0; 1 drivers
+v0134F558_0 .net *"_s5", 0 0, L_01352218; 1 drivers
+v01350108_0 .net *"_s51", 0 0, L_01352C10; 1 drivers
+v01350210_0 .net *"_s53", 0 0, L_013533F8; 1 drivers
+v01350160_0 .net *"_s55", 0 0, L_01352E20; 1 drivers
+v013506E0_0 .net *"_s57", 0 0, L_013531E8; 1 drivers
+v01350840_0 .net *"_s59", 0 0, L_01353450; 1 drivers
+v013502C0_0 .net *"_s6", 0 0, L_01353888; 1 drivers
+v013505D8_0 .net *"_s61", 0 0, L_01352FD8; 1 drivers
+v0134FEF8_0 .net *"_s63", 0 0, L_01352C68; 1 drivers
+v01350268_0 .net *"_s65", 0 0, L_01352F28; 1 drivers
+v01350528_0 .net *"_s67", 0 0, L_01352CC0; 1 drivers
+v013500B0_0 .net *"_s69", 0 0, L_01353348; 1 drivers
+v013501B8_0 .net *"_s71", 0 0, L_01353240; 1 drivers
+v01350370_0 .net *"_s73", 0 0, L_01352D18; 1 drivers
+v0134FEA0_0 .net *"_s75", 0 0, L_01352DC8; 1 drivers
+v01350318_0 .net *"_s77", 0 0, L_01352E78; 1 drivers
+v01350478_0 .net *"_s79", 0 0, L_01352F80; 1 drivers
+v01350630_0 .net *"_s81", 0 0, L_01353030; 1 drivers
+v01350000_0 .net *"_s83", 0 0, L_013530E0; 1 drivers
+v01350738_0 .net *"_s85", 0 0, L_013532F0; 1 drivers
+v01350688_0 .net *"_s87", 0 0, L_01351C98; 1 drivers
+v013503C8_0 .net *"_s89", 0 0, L_01351560; 1 drivers
+v0134FF50_0 .net *"_s9", 0 0, L_01352270; 1 drivers
+v01350420_0 .net *"_s91", 0 0, L_01351B90; 1 drivers
+v0134FFA8_0 .net *"_s93", 0 0, L_013516C0; 1 drivers
+v01350898_0 .net *"_s95", 0 0, L_01351C40; 1 drivers
+v01350790_0 .net *"_s97", 0 0, L_01351878; 1 drivers
+v013507E8_0 .net *"_s99", 0 0, L_013518D0; 1 drivers
+v01350058_0 .net "c1", 0 0, L_01354948; 1 drivers
+v013504D0_0 .net "c2", 0 0, L_01354C90; 1 drivers
+v01350580_0 .net "c3", 0 0, L_01354CC8; 1 drivers
+v013508F0_0 .net "cin", 0 0, C4<0>; 1 drivers
+v01350948_0 .alias "cout", 0 0, v01352798_0;
+RS_01318EBC .resolv tri, L_01352AB0, L_01352950, L_01352638, L_01352060;
+v01350E70_0 .net8 "g", 3 0, RS_01318EBC; 4 drivers
+RS_01318ED4 .resolv tri, L_013527F0, L_01353298, L_01352ED0, L_01353088;
+v01350C08_0 .net8 "p", 3 0, RS_01318ED4; 4 drivers
+v01350EC8_0 .net "t1", 0 0, L_01353E58; 1 drivers
+v01350F20_0 .net "t10", 0 0, L_01354E50; 1 drivers
+v01350B58_0 .net "t2", 0 0, L_01353E90; 1 drivers
+v01350FD0_0 .net "t3", 0 0, L_01353BF0; 1 drivers
+v01350CB8_0 .net "t4", 0 0, L_01353AA0; 1 drivers
+v01350D10_0 .net "t5", 0 0, L_01353F38; 1 drivers
+v01350BB0_0 .net "t6", 0 0, L_013539C0; 1 drivers
+v01351290_0 .net "t7", 0 0, L_01354050; 1 drivers
+v01350C60_0 .net "t8", 0 0, L_01353540; 1 drivers
+v01350F78_0 .net "t9", 0 0, L_01354B78; 1 drivers
+v01351028_0 .net "x", 3 0, L_01351A30; 1 drivers
+v013509A0_0 .net "y", 3 0, L_01351AE0; 1 drivers
+v01350D68_0 .net8 "z", 3 0, RS_0131900C; 4 drivers
+L_01352AB0 .part/pv L_012F5C40, 0, 1, 4;
+L_01352848 .part L_01351A30, 0, 1;
+L_01352218 .part L_01351AE0, 0, 1;
+L_01352950 .part/pv L_01353888, 1, 1, 4;
+L_01352270 .part L_01351A30, 1, 1;
+L_013522C8 .part L_01351AE0, 1, 1;
+L_01352638 .part/pv L_01353738, 2, 1, 4;
+L_013526E8 .part L_01351A30, 2, 1;
+L_013529A8 .part L_01351AE0, 2, 1;
+L_01352060 .part/pv L_013535E8, 3, 1, 4;
+L_01352378 .part L_01351A30, 3, 1;
+L_013523D0 .part L_01351AE0, 3, 1;
+L_013527F0 .part/pv L_013536C8, 0, 1, 4;
+L_01352690 .part L_01351A30, 0, 1;
+L_01352428 .part L_01351AE0, 0, 1;
+L_01353298 .part/pv L_01353BB8, 1, 1, 4;
+L_01352D70 .part L_01351A30, 1, 1;
+L_01352B60 .part L_01351AE0, 1, 1;
+L_01352ED0 .part/pv L_01353C98, 2, 1, 4;
+L_01353190 .part L_01351A30, 2, 1;
+L_01353138 .part L_01351AE0, 2, 1;
+L_01353088 .part/pv L_01353D78, 3, 1, 4;
+L_01352BB8 .part L_01351A30, 3, 1;
+L_01352B08 .part L_01351AE0, 3, 1;
+L_013533A0 .part RS_01318ED4, 0, 1;
+L_01352C10 .part RS_01318EBC, 0, 1;
+L_013533F8 .part RS_01318ED4, 1, 1;
+L_01352E20 .part RS_01318ED4, 0, 1;
+L_013531E8 .part RS_01318ED4, 1, 1;
+L_01353450 .part RS_01318EBC, 1, 1;
+L_01352FD8 .part RS_01318ED4, 2, 1;
+L_01352C68 .part RS_01318EBC, 0, 1;
+L_01352F28 .part RS_01318ED4, 1, 1;
+L_01352CC0 .part RS_01318ED4, 2, 1;
+L_01353348 .part RS_01318ED4, 0, 1;
+L_01353240 .part RS_01318ED4, 1, 1;
+L_01352D18 .part RS_01318ED4, 2, 1;
+L_01352DC8 .part RS_01318EBC, 2, 1;
+L_01352E78 .part RS_01318ED4, 3, 1;
+L_01352F80 .part RS_01318EBC, 1, 1;
+L_01353030 .part RS_01318ED4, 2, 1;
+L_013530E0 .part RS_01318ED4, 3, 1;
+L_013532F0 .part RS_01318EBC, 0, 1;
+L_01351C98 .part RS_01318ED4, 1, 1;
+L_01351560 .part RS_01318ED4, 2, 1;
+L_01351B90 .part RS_01318ED4, 3, 1;
+L_013516C0 .part RS_01318ED4, 0, 1;
+L_01351C40 .part RS_01318ED4, 1, 1;
+L_01351878 .part RS_01318ED4, 2, 1;
+L_013518D0 .part RS_01318ED4, 3, 1;
+L_01351B38 .part RS_01318EBC, 0, 1;
+L_01351BE8 .part RS_01318EBC, 1, 1;
+L_01351FB0 .part RS_01318EBC, 2, 1;
+L_01351928 .part RS_01318EBC, 3, 1;
+L_01351EA8 .part/pv L_01354A60, 0, 1, 4;
+L_01351DF8 .part L_01351A30, 0, 1;
+L_01351E50 .part L_01351AE0, 0, 1;
+L_01351980 .part/pv L_013552D8, 1, 1, 4;
+L_013517C8 .part L_01351A30, 1, 1;
+L_01351DA0 .part L_01351AE0, 1, 1;
+L_01351CF0 .part/pv L_01355690, 2, 1, 4;
+L_01351770 .part L_01351A30, 2, 1;
+L_01351820 .part L_01351AE0, 2, 1;
+L_01351D48 .part/pv L_013555E8, 3, 1, 4;
+L_01351A88 .part L_01351A30, 3, 1;
+L_013519D8 .part L_01351AE0, 3, 1;
+S_0130B410 .scope module, "A2" "adder4_lookahead" 3 17, 4 1, S_0130B5A8;
+ .timescale 0 0;
+L_01355540 .functor AND 1, L_01351508, L_013515B8, C4<1>, C4<1>;
+L_013552A0 .functor AND 1, L_01351668, L_01351718, C4<1>, C4<1>;
+L_01355498 .functor AND 1, L_01355EB8, L_01355E60, C4<1>, C4<1>;
+L_01355230 .functor AND 1, L_013562D8, L_01355E08, C4<1>, C4<1>;
+L_01355578 .functor OR 1, L_01356070, L_01355F10, C4<0>, C4<0>;
+L_01357C00 .functor OR 1, L_01356438, L_01355AF0, C4<0>, C4<0>;
+L_01357FB8 .functor OR 1, L_01356120, L_01355D00, C4<0>, C4<0>;
+L_01357F48 .functor OR 1, L_01355A40, L_01355FC0, C4<0>, C4<0>;
+L_01357998 .functor AND 1, L_01354E88, L_01355BA0, C4<1>, C4<1>;
+L_01357DF8 .functor AND 1, L_01356280, L_01356018, C4<1>, C4<1>;
+L_01357C70 .functor AND 1, L_01354E88, L_01356228, L_01356178, C4<1>;
+L_01357D50 .functor AND 1, L_013561D0, L_01356330, C4<1>, C4<1>;
+L_01357AE8 .functor AND 1, L_01355CA8, L_013559E8, L_01355D58, C4<1>;
+L_01357E30 .functor AND 1, L_01354E88, L_01356388, L_01355B48, L_01355990;
+L_01358098 .functor AND 1, L_01355A98, L_013566A0, C4<1>, C4<1>;
+L_013588E8 .functor AND 1, L_01356F38, L_013568B0, L_01356C20, C4<1>;
+L_01358A00 .functor AND 1, L_01356EE0, L_01356A68, L_01356AC0, L_013567A8;
+L_01358840/0/0 .functor AND 1, L_01354E88, L_01356D28, L_01356C78, L_013564E8;
+L_01358840/0/4 .functor AND 1, L_01356B18, C4<1>, C4<1>, C4<1>;
+L_01358840 .functor AND 1, L_01358840/0/0, L_01358840/0/4, C4<1>, C4<1>;
+L_01358B18 .functor OR 1, L_01356908, L_01357998, C4<0>, C4<0>;
+L_01358958 .functor OR 1, L_01356858, L_01357DF8, L_01357C70, C4<0>;
+L_013586B8 .functor OR 1, L_01356B70, L_01357D50, L_01357AE8, L_01357E30;
+L_013585A0/0/0 .functor OR 1, L_01356960, L_01358098, L_013588E8, L_01358A00;
+L_013585A0/0/4 .functor OR 1, L_01358840, C4<0>, C4<0>, C4<0>;
+L_013585A0 .functor OR 1, L_013585A0/0/0, L_013585A0/0/4, C4<0>, C4<0>;
+L_01358BF8 .functor XOR 1, L_01356D80, L_01356CD0, L_01354E88, C4<0>;
+L_01359558 .functor XOR 1, L_01356DD8, L_01356E30, L_01358B18, C4<0>;
+L_013591A0 .functor XOR 1, L_013569B8, L_013565F0, L_01358958, C4<0>;
+L_013594B0 .functor XOR 1, L_01356A10, L_01356BC8, L_013586B8, C4<0>;
+v01348278_0 .net *"_s0", 0 0, L_01355540; 1 drivers
+v01349908_0 .net *"_s101", 0 0, L_01356908; 1 drivers
+v01349BC8_0 .net *"_s103", 0 0, L_01356858; 1 drivers
+v01349B70_0 .net *"_s105", 0 0, L_01356B70; 1 drivers
+v01349280_0 .net *"_s107", 0 0, L_01356960; 1 drivers
+v01349960_0 .net *"_s108", 0 0, L_01358BF8; 1 drivers
+v01349438_0 .net *"_s11", 0 0, L_01351718; 1 drivers
+v01349800_0 .net *"_s111", 0 0, L_01356D80; 1 drivers
+v01349228_0 .net *"_s113", 0 0, L_01356CD0; 1 drivers
+v013499B8_0 .net *"_s114", 0 0, L_01359558; 1 drivers
+v01349A10_0 .net *"_s117", 0 0, L_01356DD8; 1 drivers
+v01349388_0 .net *"_s119", 0 0, L_01356E30; 1 drivers
+v01349A68_0 .net *"_s12", 0 0, L_01355498; 1 drivers
+v01349AC0_0 .net *"_s120", 0 0, L_013591A0; 1 drivers
+v01349750_0 .net *"_s123", 0 0, L_013569B8; 1 drivers
+v013492D8_0 .net *"_s125", 0 0, L_013565F0; 1 drivers
+v01349490_0 .net *"_s126", 0 0, L_013594B0; 1 drivers
+v01349330_0 .net *"_s129", 0 0, L_01356A10; 1 drivers
+v01349C20_0 .net *"_s131", 0 0, L_01356BC8; 1 drivers
+v01349B18_0 .net *"_s15", 0 0, L_01355EB8; 1 drivers
+v01349C78_0 .net *"_s17", 0 0, L_01355E60; 1 drivers
+v013493E0_0 .net *"_s18", 0 0, L_01355230; 1 drivers
+v013494E8_0 .net *"_s21", 0 0, L_013562D8; 1 drivers
+v01349598_0 .net *"_s23", 0 0, L_01355E08; 1 drivers
+v01349540_0 .net *"_s24", 0 0, L_01355578; 1 drivers
+v01349648_0 .net *"_s27", 0 0, L_01356070; 1 drivers
+v013497A8_0 .net *"_s29", 0 0, L_01355F10; 1 drivers
+v013495F0_0 .net *"_s3", 0 0, L_01351508; 1 drivers
+v01349858_0 .net *"_s30", 0 0, L_01357C00; 1 drivers
+v013498B0_0 .net *"_s33", 0 0, L_01356438; 1 drivers
+v013496A0_0 .net *"_s35", 0 0, L_01355AF0; 1 drivers
+v01349CD0_0 .net *"_s36", 0 0, L_01357FB8; 1 drivers
+v013496F8_0 .net *"_s39", 0 0, L_01356120; 1 drivers
+v01349E88_0 .net *"_s41", 0 0, L_01355D00; 1 drivers
+v01349DD8_0 .net *"_s42", 0 0, L_01357F48; 1 drivers
+v0134A1A0_0 .net *"_s45", 0 0, L_01355A40; 1 drivers
+v01349EE0_0 .net *"_s47", 0 0, L_01355FC0; 1 drivers
+v01349F90_0 .net *"_s49", 0 0, L_01355BA0; 1 drivers
+v01349FE8_0 .net *"_s5", 0 0, L_013515B8; 1 drivers
+v01349D28_0 .net *"_s51", 0 0, L_01356280; 1 drivers
+v01349E30_0 .net *"_s53", 0 0, L_01356018; 1 drivers
+v01349D80_0 .net *"_s55", 0 0, L_01356228; 1 drivers
+v01349F38_0 .net *"_s57", 0 0, L_01356178; 1 drivers
+v0134A040_0 .net *"_s59", 0 0, L_013561D0; 1 drivers
+v0134A098_0 .net *"_s6", 0 0, L_013552A0; 1 drivers
+v0134A0F0_0 .net *"_s61", 0 0, L_01356330; 1 drivers
+v0134A148_0 .net *"_s63", 0 0, L_01355CA8; 1 drivers
+v0134AC80_0 .net *"_s65", 0 0, L_013559E8; 1 drivers
+v0134AB20_0 .net *"_s67", 0 0, L_01355D58; 1 drivers
+v0134A6A8_0 .net *"_s69", 0 0, L_01356388; 1 drivers
+v0134A7B0_0 .net *"_s71", 0 0, L_01355B48; 1 drivers
+v0134A9C0_0 .net *"_s73", 0 0, L_01355990; 1 drivers
+v0134A8B8_0 .net *"_s75", 0 0, L_01355A98; 1 drivers
+v0134A498_0 .net *"_s77", 0 0, L_013566A0; 1 drivers
+v0134A700_0 .net *"_s79", 0 0, L_01356F38; 1 drivers
+v0134A758_0 .net *"_s81", 0 0, L_013568B0; 1 drivers
+v0134ACD8_0 .net *"_s83", 0 0, L_01356C20; 1 drivers
+v0134A230_0 .net *"_s85", 0 0, L_01356EE0; 1 drivers
+v0134AB78_0 .net *"_s87", 0 0, L_01356A68; 1 drivers
+v0134A808_0 .net *"_s89", 0 0, L_01356AC0; 1 drivers
+v0134A860_0 .net *"_s9", 0 0, L_01351668; 1 drivers
+v0134AA18_0 .net *"_s91", 0 0, L_013567A8; 1 drivers
+v0134A3E8_0 .net *"_s93", 0 0, L_01356D28; 1 drivers
+v0134A910_0 .net *"_s95", 0 0, L_01356C78; 1 drivers
+v0134A440_0 .net *"_s97", 0 0, L_013564E8; 1 drivers
+v0134ABD0_0 .net *"_s99", 0 0, L_01356B18; 1 drivers
+v0134AC28_0 .net "c1", 0 0, L_01358B18; 1 drivers
+v0134A288_0 .net "c2", 0 0, L_01358958; 1 drivers
+v0134A5F8_0 .net "c3", 0 0, L_013586B8; 1 drivers
+v0134AAC8_0 .alias "cin", 0 0, v01352798_0;
+v0134A4F0_0 .alias "cout", 0 0, v01352798_1;
+RS_013186C4 .resolv tri, L_01351F58, L_01351610, L_013563E0, L_01355DB0;
+v0134A968_0 .net8 "g", 3 0, RS_013186C4; 4 drivers
+RS_013186DC .resolv tri, L_01355BF8, L_013560C8, L_01355C50, L_01355F68;
+v0134A548_0 .net8 "p", 3 0, RS_013186DC; 4 drivers
+v0134A2E0_0 .net "t1", 0 0, L_01357998; 1 drivers
+v0134AA70_0 .net "t10", 0 0, L_01358840; 1 drivers
+v0134A338_0 .net "t2", 0 0, L_01357DF8; 1 drivers
+v0134A650_0 .net "t3", 0 0, L_01357C70; 1 drivers
+v0134A390_0 .net "t4", 0 0, L_01357D50; 1 drivers
+v0134A5A0_0 .net "t5", 0 0, L_01357AE8; 1 drivers
+v0134AFF0_0 .net "t6", 0 0, L_01357E30; 1 drivers
+v0134AD30_0 .net "t7", 0 0, L_01358098; 1 drivers
+v0134AF40_0 .net "t8", 0 0, L_013588E8; 1 drivers
+v0134AF98_0 .net "t9", 0 0, L_01358A00; 1 drivers
+v0134B048_0 .net "x", 3 0, L_013566F8; 1 drivers
+v0134AD88_0 .net "y", 3 0, L_01356648; 1 drivers
+v0134B0A0_0 .net8 "z", 3 0, RS_01318814; 4 drivers
+L_01351F58 .part/pv L_01355540, 0, 1, 4;
+L_01351508 .part L_013566F8, 0, 1;
+L_013515B8 .part L_01356648, 0, 1;
+L_01351610 .part/pv L_013552A0, 1, 1, 4;
+L_01351668 .part L_013566F8, 1, 1;
+L_01351718 .part L_01356648, 1, 1;
+L_013563E0 .part/pv L_01355498, 2, 1, 4;
+L_01355EB8 .part L_013566F8, 2, 1;
+L_01355E60 .part L_01356648, 2, 1;
+L_01355DB0 .part/pv L_01355230, 3, 1, 4;
+L_013562D8 .part L_013566F8, 3, 1;
+L_01355E08 .part L_01356648, 3, 1;
+L_01355BF8 .part/pv L_01355578, 0, 1, 4;
+L_01356070 .part L_013566F8, 0, 1;
+L_01355F10 .part L_01356648, 0, 1;
+L_013560C8 .part/pv L_01357C00, 1, 1, 4;
+L_01356438 .part L_013566F8, 1, 1;
+L_01355AF0 .part L_01356648, 1, 1;
+L_01355C50 .part/pv L_01357FB8, 2, 1, 4;
+L_01356120 .part L_013566F8, 2, 1;
+L_01355D00 .part L_01356648, 2, 1;
+L_01355F68 .part/pv L_01357F48, 3, 1, 4;
+L_01355A40 .part L_013566F8, 3, 1;
+L_01355FC0 .part L_01356648, 3, 1;
+L_01355BA0 .part RS_013186DC, 0, 1;
+L_01356280 .part RS_013186C4, 0, 1;
+L_01356018 .part RS_013186DC, 1, 1;
+L_01356228 .part RS_013186DC, 0, 1;
+L_01356178 .part RS_013186DC, 1, 1;
+L_013561D0 .part RS_013186C4, 1, 1;
+L_01356330 .part RS_013186DC, 2, 1;
+L_01355CA8 .part RS_013186C4, 0, 1;
+L_013559E8 .part RS_013186DC, 1, 1;
+L_01355D58 .part RS_013186DC, 2, 1;
+L_01356388 .part RS_013186DC, 0, 1;
+L_01355B48 .part RS_013186DC, 1, 1;
+L_01355990 .part RS_013186DC, 2, 1;
+L_01355A98 .part RS_013186C4, 2, 1;
+L_013566A0 .part RS_013186DC, 3, 1;
+L_01356F38 .part RS_013186C4, 1, 1;
+L_013568B0 .part RS_013186DC, 2, 1;
+L_01356C20 .part RS_013186DC, 3, 1;
+L_01356EE0 .part RS_013186C4, 0, 1;
+L_01356A68 .part RS_013186DC, 1, 1;
+L_01356AC0 .part RS_013186DC, 2, 1;
+L_013567A8 .part RS_013186DC, 3, 1;
+L_01356D28 .part RS_013186DC, 0, 1;
+L_01356C78 .part RS_013186DC, 1, 1;
+L_013564E8 .part RS_013186DC, 2, 1;
+L_01356B18 .part RS_013186DC, 3, 1;
+L_01356908 .part RS_013186C4, 0, 1;
+L_01356858 .part RS_013186C4, 1, 1;
+L_01356B70 .part RS_013186C4, 2, 1;
+L_01356960 .part RS_013186C4, 3, 1;
+L_01356E88 .part/pv L_01358BF8, 0, 1, 4;
+L_01356D80 .part L_013566F8, 0, 1;
+L_01356CD0 .part L_01356648, 0, 1;
+L_01356540 .part/pv L_01359558, 1, 1, 4;
+L_01356DD8 .part L_013566F8, 1, 1;
+L_01356E30 .part L_01356648, 1, 1;
+L_01356490 .part/pv L_013591A0, 2, 1, 4;
+L_013569B8 .part L_013566F8, 2, 1;
+L_013565F0 .part L_01356648, 2, 1;
+L_01356598 .part/pv L_013594B0, 3, 1, 4;
+L_01356A10 .part L_013566F8, 3, 1;
+L_01356BC8 .part L_01356648, 3, 1;
+S_0130B850 .scope module, "A3" "adder4_lookahead" 3 18, 4 1, S_0130B5A8;
+ .timescale 0 0;
+L_01358F38 .functor AND 1, L_013571F8, L_01357460, C4<1>, C4<1>;
+L_01359210 .functor AND 1, L_01357250, L_01357568, C4<1>, C4<1>;
+L_01359018 .functor AND 1, L_01357618, L_01357510, C4<1>, C4<1>;
+L_01359600 .functor AND 1, L_01357828, L_01357408, C4<1>, C4<1>;
+L_01358F70 .functor OR 1, L_01357670, L_013576C8, C4<0>, C4<0>;
+L_01359AF0 .functor OR 1, L_01357778, L_013571A0, C4<0>, C4<0>;
+L_01359C40 .functor OR 1, L_01357880, L_013577D0, C4<0>, C4<0>;
+L_01359CE8 .functor OR 1, L_013578D8, L_01356F90, C4<0>, C4<0>;
+L_01359F18 .functor AND 1, L_013585A0, L_01357040, C4<1>, C4<1>;
+L_013598C0 .functor AND 1, L_01357358, L_01356FE8, C4<1>, C4<1>;
+L_01359B28 .functor AND 1, L_013585A0, L_01357098, L_01357148, C4<1>;
+L_01359C78 .functor AND 1, L_0135B218, L_0135B5E0, C4<1>, C4<1>;
+L_013598F8 .functor AND 1, L_0135B4D8, L_0135B320, L_0135B9A8, C4<1>;
+L_01359BD0 .functor AND 1, L_013585A0, L_0135B530, L_0135B2C8, L_0135B378;
+L_01359F50 .functor AND 1, L_0135BB08, L_0135B270, C4<1>, C4<1>;
+L_0135D5A8 .functor AND 1, L_0135BAB0, L_0135B638, L_0135B060, C4<1>;
+L_0135D308 .functor AND 1, L_0135B690, L_0135B3D0, L_0135B0B8, L_0135B6E8;
+L_0135D420/0/0 .functor AND 1, L_013585A0, L_0135B588, L_0135B428, L_0135B7F0;
+L_0135D420/0/4 .functor AND 1, L_0135B480, C4<1>, C4<1>, C4<1>;
+L_0135D420 .functor AND 1, L_0135D420/0/0, L_0135D420/0/4, C4<1>, C4<1>;
+L_0135D688 .functor OR 1, L_0135B740, L_01359F18, C4<0>, C4<0>;
+L_0135D538 .functor OR 1, L_0135B110, L_013598C0, L_01359B28, C4<0>;
+L_0135D458 .functor OR 1, L_0135B798, L_01359C78, L_013598F8, L_01359BD0;
+L_0135D570/0/0 .functor OR 1, L_0135BA00, L_01359F50, L_0135D5A8, L_0135D308;
+L_0135D570/0/4 .functor OR 1, L_0135D420, C4<0>, C4<0>, C4<0>;
+L_0135D570 .functor OR 1, L_0135D570/0/0, L_0135D570/0/4, C4<0>, C4<0>;
+L_0135D7D8 .functor XOR 1, L_0135B168, L_0135B8A0, L_013585A0, C4<0>;
+L_0135E4B0 .functor XOR 1, L_0135B1C0, L_0135B950, L_0135D688, C4<0>;
+L_0135E558 .functor XOR 1, L_0135C450, L_0135C0E0, L_0135D538, C4<0>;
+L_0135E7C0 .functor XOR 1, L_0135C298, L_0135BD18, L_0135D458, C4<0>;
+v01347DC8_0 .net *"_s0", 0 0, L_01358F38; 1 drivers
+v01347BB8_0 .net *"_s101", 0 0, L_0135B740; 1 drivers
+v01347F28_0 .net *"_s103", 0 0, L_0135B110; 1 drivers
+v01348030_0 .net *"_s105", 0 0, L_0135B798; 1 drivers
+v01347C10_0 .net *"_s107", 0 0, L_0135BA00; 1 drivers
+v01347C68_0 .net *"_s108", 0 0, L_0135D7D8; 1 drivers
+v01347E78_0 .net *"_s11", 0 0, L_01357568; 1 drivers
+v01347CC0_0 .net *"_s111", 0 0, L_0135B168; 1 drivers
+v01347D18_0 .net *"_s113", 0 0, L_0135B8A0; 1 drivers
+v01347AB0_0 .net *"_s114", 0 0, L_0135E4B0; 1 drivers
+v01347110_0 .net *"_s117", 0 0, L_0135B1C0; 1 drivers
+v013476E8_0 .net *"_s119", 0 0, L_0135B950; 1 drivers
+v01347950_0 .net *"_s12", 0 0, L_01359018; 1 drivers
+v01347378_0 .net *"_s120", 0 0, L_0135E558; 1 drivers
+v013478F8_0 .net *"_s123", 0 0, L_0135C450; 1 drivers
+v013473D0_0 .net *"_s125", 0 0, L_0135C0E0; 1 drivers
+v013471C0_0 .net *"_s126", 0 0, L_0135E7C0; 1 drivers
+v01347168_0 .net *"_s129", 0 0, L_0135C298; 1 drivers
+v01347B08_0 .net *"_s131", 0 0, L_0135BD18; 1 drivers
+v013479A8_0 .net *"_s15", 0 0, L_01357618; 1 drivers
+v01347218_0 .net *"_s17", 0 0, L_01357510; 1 drivers
+v01347428_0 .net *"_s18", 0 0, L_01359600; 1 drivers
+v013478A0_0 .net *"_s21", 0 0, L_01357828; 1 drivers
+v01347480_0 .net *"_s23", 0 0, L_01357408; 1 drivers
+v013474D8_0 .net *"_s24", 0 0, L_01358F70; 1 drivers
+v013475E0_0 .net *"_s27", 0 0, L_01357670; 1 drivers
+v01347848_0 .net *"_s29", 0 0, L_013576C8; 1 drivers
+v01347530_0 .net *"_s3", 0 0, L_013571F8; 1 drivers
+v01347A00_0 .net *"_s30", 0 0, L_01359AF0; 1 drivers
+v01347588_0 .net *"_s33", 0 0, L_01357778; 1 drivers
+v01347A58_0 .net *"_s35", 0 0, L_013571A0; 1 drivers
+v01347740_0 .net *"_s36", 0 0, L_01359C40; 1 drivers
+v01347B60_0 .net *"_s39", 0 0, L_01357880; 1 drivers
+v01347638_0 .net *"_s41", 0 0, L_013577D0; 1 drivers
+v01347690_0 .net *"_s42", 0 0, L_01359CE8; 1 drivers
+v01347320_0 .net *"_s45", 0 0, L_013578D8; 1 drivers
+v01347798_0 .net *"_s47", 0 0, L_01356F90; 1 drivers
+v013470B8_0 .net *"_s49", 0 0, L_01357040; 1 drivers
+v01347270_0 .net *"_s5", 0 0, L_01357460; 1 drivers
+v013477F0_0 .net *"_s51", 0 0, L_01357358; 1 drivers
+v013472C8_0 .net *"_s53", 0 0, L_01356FE8; 1 drivers
+v01348E28_0 .net *"_s55", 0 0, L_01357098; 1 drivers
+v01348CC8_0 .net *"_s57", 0 0, L_01357148; 1 drivers
+v01348DD0_0 .net *"_s59", 0 0, L_0135B218; 1 drivers
+v01348D20_0 .net *"_s6", 0 0, L_01359210; 1 drivers
+v01348FE0_0 .net *"_s61", 0 0, L_0135B5E0; 1 drivers
+v01348ED8_0 .net *"_s63", 0 0, L_0135B4D8; 1 drivers
+v01349038_0 .net *"_s65", 0 0, L_0135B320; 1 drivers
+v01348BC0_0 .net *"_s67", 0 0, L_0135B9A8; 1 drivers
+v01348E80_0 .net *"_s69", 0 0, L_0135B530; 1 drivers
+v01348F30_0 .net *"_s71", 0 0, L_0135B2C8; 1 drivers
+v01348D78_0 .net *"_s73", 0 0, L_0135B378; 1 drivers
+v01348C70_0 .net *"_s75", 0 0, L_0135BB08; 1 drivers
+v01348F88_0 .net *"_s77", 0 0, L_0135B270; 1 drivers
+v01348C18_0 .net *"_s79", 0 0, L_0135BAB0; 1 drivers
+v013487F8_0 .net *"_s81", 0 0, L_0135B638; 1 drivers
+v013485E8_0 .net *"_s83", 0 0, L_0135B060; 1 drivers
+v01348118_0 .net *"_s85", 0 0, L_0135B690; 1 drivers
+v01348170_0 .net *"_s87", 0 0, L_0135B3D0; 1 drivers
+v01348430_0 .net *"_s89", 0 0, L_0135B0B8; 1 drivers
+v013484E0_0 .net *"_s9", 0 0, L_01357250; 1 drivers
+v013483D8_0 .net *"_s91", 0 0, L_0135B6E8; 1 drivers
+v01348538_0 .net *"_s93", 0 0, L_0135B588; 1 drivers
+v01348488_0 .net *"_s95", 0 0, L_0135B428; 1 drivers
+v013482D0_0 .net *"_s97", 0 0, L_0135B7F0; 1 drivers
+v01348AB8_0 .net *"_s99", 0 0, L_0135B480; 1 drivers
+v013488A8_0 .net "c1", 0 0, L_0135D688; 1 drivers
+v01348698_0 .net "c2", 0 0, L_0135D538; 1 drivers
+v01348B68_0 .net "c3", 0 0, L_0135D458; 1 drivers
+v01348748_0 .alias "cin", 0 0, v01352798_1;
+v01348380_0 .alias "cout", 0 0, v01352798_2;
+RS_01317ECC .resolv tri, L_01356800, L_013575C0, L_013570F0, L_013573B0;
+v01348850_0 .net8 "g", 3 0, RS_01317ECC; 4 drivers
+RS_01317EE4 .resolv tri, L_013572A8, L_01357720, L_013574B8, L_01357300;
+v01348900_0 .net8 "p", 3 0, RS_01317EE4; 4 drivers
+v01348590_0 .net "t1", 0 0, L_01359F18; 1 drivers
+v013489B0_0 .net "t10", 0 0, L_0135D420; 1 drivers
+v01348A08_0 .net "t2", 0 0, L_013598C0; 1 drivers
+v013486F0_0 .net "t3", 0 0, L_01359B28; 1 drivers
+v013487A0_0 .net "t4", 0 0, L_01359C78; 1 drivers
+v01348958_0 .net "t5", 0 0, L_013598F8; 1 drivers
+v01348640_0 .net "t6", 0 0, L_01359BD0; 1 drivers
+v01348328_0 .net "t7", 0 0, L_01359F50; 1 drivers
+v013481C8_0 .net "t8", 0 0, L_0135D5A8; 1 drivers
+v01348A60_0 .net "t9", 0 0, L_0135D308; 1 drivers
+v01348B10_0 .net "x", 3 0, L_0135C138; 1 drivers
+v013480C0_0 .net "y", 3 0, L_0135C2F0; 1 drivers
+v01348220_0 .net8 "z", 3 0, RS_0131801C; 4 drivers
+L_01356800 .part/pv L_01358F38, 0, 1, 4;
+L_013571F8 .part L_0135C138, 0, 1;
+L_01357460 .part L_0135C2F0, 0, 1;
+L_013575C0 .part/pv L_01359210, 1, 1, 4;
+L_01357250 .part L_0135C138, 1, 1;
+L_01357568 .part L_0135C2F0, 1, 1;
+L_013570F0 .part/pv L_01359018, 2, 1, 4;
+L_01357618 .part L_0135C138, 2, 1;
+L_01357510 .part L_0135C2F0, 2, 1;
+L_013573B0 .part/pv L_01359600, 3, 1, 4;
+L_01357828 .part L_0135C138, 3, 1;
+L_01357408 .part L_0135C2F0, 3, 1;
+L_013572A8 .part/pv L_01358F70, 0, 1, 4;
+L_01357670 .part L_0135C138, 0, 1;
+L_013576C8 .part L_0135C2F0, 0, 1;
+L_01357720 .part/pv L_01359AF0, 1, 1, 4;
+L_01357778 .part L_0135C138, 1, 1;
+L_013571A0 .part L_0135C2F0, 1, 1;
+L_013574B8 .part/pv L_01359C40, 2, 1, 4;
+L_01357880 .part L_0135C138, 2, 1;
+L_013577D0 .part L_0135C2F0, 2, 1;
+L_01357300 .part/pv L_01359CE8, 3, 1, 4;
+L_013578D8 .part L_0135C138, 3, 1;
+L_01356F90 .part L_0135C2F0, 3, 1;
+L_01357040 .part RS_01317EE4, 0, 1;
+L_01357358 .part RS_01317ECC, 0, 1;
+L_01356FE8 .part RS_01317EE4, 1, 1;
+L_01357098 .part RS_01317EE4, 0, 1;
+L_01357148 .part RS_01317EE4, 1, 1;
+L_0135B218 .part RS_01317ECC, 1, 1;
+L_0135B5E0 .part RS_01317EE4, 2, 1;
+L_0135B4D8 .part RS_01317ECC, 0, 1;
+L_0135B320 .part RS_01317EE4, 1, 1;
+L_0135B9A8 .part RS_01317EE4, 2, 1;
+L_0135B530 .part RS_01317EE4, 0, 1;
+L_0135B2C8 .part RS_01317EE4, 1, 1;
+L_0135B378 .part RS_01317EE4, 2, 1;
+L_0135BB08 .part RS_01317ECC, 2, 1;
+L_0135B270 .part RS_01317EE4, 3, 1;
+L_0135BAB0 .part RS_01317ECC, 1, 1;
+L_0135B638 .part RS_01317EE4, 2, 1;
+L_0135B060 .part RS_01317EE4, 3, 1;
+L_0135B690 .part RS_01317ECC, 0, 1;
+L_0135B3D0 .part RS_01317EE4, 1, 1;
+L_0135B0B8 .part RS_01317EE4, 2, 1;
+L_0135B6E8 .part RS_01317EE4, 3, 1;
+L_0135B588 .part RS_01317EE4, 0, 1;
+L_0135B428 .part RS_01317EE4, 1, 1;
+L_0135B7F0 .part RS_01317EE4, 2, 1;
+L_0135B480 .part RS_01317EE4, 3, 1;
+L_0135B740 .part RS_01317ECC, 0, 1;
+L_0135B110 .part RS_01317ECC, 1, 1;
+L_0135B798 .part RS_01317ECC, 2, 1;
+L_0135BA00 .part RS_01317ECC, 3, 1;
+L_0135B848 .part/pv L_0135D7D8, 0, 1, 4;
+L_0135B168 .part L_0135C138, 0, 1;
+L_0135B8A0 .part L_0135C2F0, 0, 1;
+L_0135B8F8 .part/pv L_0135E4B0, 1, 1, 4;
+L_0135B1C0 .part L_0135C138, 1, 1;
+L_0135B950 .part L_0135C2F0, 1, 1;
+L_0135BA58 .part/pv L_0135E558, 2, 1, 4;
+L_0135C450 .part L_0135C138, 2, 1;
+L_0135C0E0 .part L_0135C2F0, 2, 1;
+L_0135BF28 .part/pv L_0135E7C0, 3, 1, 4;
+L_0135C298 .part L_0135C138, 3, 1;
+L_0135BD18 .part L_0135C2F0, 3, 1;
+S_0130B960 .scope module, "A4" "adder4_lookahead" 3 19, 4 1, S_0130B5A8;
+ .timescale 0 0;
+L_0135E718 .functor AND 1, L_0135BE78, L_0135C190, C4<1>, C4<1>;
+L_0135E2F0 .functor AND 1, L_0135C3A0, L_0135C1E8, C4<1>, C4<1>;
+L_0135E130 .functor AND 1, L_0135BDC8, L_0135C3F8, C4<1>, C4<1>;
+L_0135E360 .functor AND 1, L_0135BC68, L_0135BB60, C4<1>, C4<1>;
+L_0135E0F8 .functor OR 1, L_0135BF80, L_0135C348, C4<0>, C4<0>;
+L_0135E830 .functor OR 1, L_0135C030, L_0135C558, C4<0>, C4<0>;
+L_0135DA68 .functor OR 1, L_0135C608, L_0135C5B0, C4<0>, C4<0>;
+L_0135E910 .functor OR 1, L_0135BC10, L_0135BE20, C4<0>, C4<0>;
+L_0135E018 .functor AND 1, L_0135D570, L_0135C710, C4<1>, C4<1>;
+L_0135DBF0 .functor AND 1, L_0135CDF0, L_0135C8C8, C4<1>, C4<1>;
+L_0135DCD0 .functor AND 1, L_0135D570, L_0135C768, L_0135CC38, C4<1>;
+L_0135DF00 .functor AND 1, L_0135CD40, L_0135CAD8, C4<1>, C4<1>;
+L_0135DF70 .functor AND 1, L_0135C7C0, L_0135CFA8, L_0135CD98, C4<1>;
+L_0135DE20 .functor AND 1, L_0135D570, L_0135C920, L_0135C870, L_0135CB88;
+L_0135DDE8 .functor AND 1, L_0135C978, L_0135C660, C4<1>, C4<1>;
+L_0135DC98 .functor AND 1, L_0135CF50, L_0135CBE0, L_0135C6B8, C4<1>;
+L_0135FA98 .functor AND 1, L_0135CEA0, L_0135C9D0, L_0135C818, L_0135CCE8;
+L_0135FB78/0/0 .functor AND 1, L_0135D570, L_0135CA28, L_0135CE48, L_0135CA80;
+L_0135FB78/0/4 .functor AND 1, L_0135CC90, C4<1>, C4<1>, C4<1>;
+L_0135FB78 .functor AND 1, L_0135FB78/0/0, L_0135FB78/0/4, C4<1>, C4<1>;
+L_0135EE58 .functor OR 1, L_0135CEF8, L_0135E018, C4<0>, C4<0>;
+L_0135F018 .functor OR 1, L_01362DD8, L_0135DBF0, L_0135DCD0, C4<0>;
+L_0135EDE8 .functor OR 1, L_01363300, L_0135DF00, L_0135DF70, L_0135DE20;
+L_0135EEC8/0/0 .functor OR 1, L_01362A10, L_0135DDE8, L_0135DC98, L_0135FA98;
+L_0135EEC8/0/4 .functor OR 1, L_0135FB78, C4<0>, C4<0>, C4<0>;
+L_0135EEC8 .functor OR 1, L_0135EEC8/0/0, L_0135EEC8/0/4, C4<0>, C4<0>;
+L_0135F168 .functor XOR 1, L_01362F38, L_013630F0, L_0135D570, C4<0>;
+L_0135F088 .functor XOR 1, L_01362AC0, L_01362E88, L_0135EE58, C4<0>;
+L_0135ED78 .functor XOR 1, L_01362C78, L_01362B70, L_0135F018, C4<0>;
+L_0135F1A0 .functor XOR 1, L_01363148, L_01362EE0, L_0135EDE8, C4<0>;
+v0130DC98_0 .net *"_s0", 0 0, L_0135E718; 1 drivers
+v0130E110_0 .net *"_s101", 0 0, L_0135CEF8; 1 drivers
+v0130E168_0 .net *"_s103", 0 0, L_01362DD8; 1 drivers
+v0130DAE0_0 .net *"_s105", 0 0, L_01363300; 1 drivers
+v0130E218_0 .net *"_s107", 0 0, L_01362A10; 1 drivers
+v0130E270_0 .net *"_s108", 0 0, L_0135F168; 1 drivers
+v0130E2C8_0 .net *"_s11", 0 0, L_0135C1E8; 1 drivers
+v0130E320_0 .net *"_s111", 0 0, L_01362F38; 1 drivers
+v0130D928_0 .net *"_s113", 0 0, L_013630F0; 1 drivers
+v0130DCF0_0 .net *"_s114", 0 0, L_0135F088; 1 drivers
+v0130DD48_0 .net *"_s117", 0 0, L_01362AC0; 1 drivers
+v0130DB90_0 .net *"_s119", 0 0, L_01362E88; 1 drivers
+v0130DDF8_0 .net *"_s12", 0 0, L_0135E130; 1 drivers
+v0130DE50_0 .net *"_s120", 0 0, L_0135ED78; 1 drivers
+v0130DA30_0 .net *"_s123", 0 0, L_01362C78; 1 drivers
+v0130E378_0 .net *"_s125", 0 0, L_01362B70; 1 drivers
+v0130DFB0_0 .net *"_s126", 0 0, L_0135F1A0; 1 drivers
+v0130DEA8_0 .net *"_s129", 0 0, L_01363148; 1 drivers
+v0130E008_0 .net *"_s131", 0 0, L_01362EE0; 1 drivers
+v0130DF00_0 .net *"_s15", 0 0, L_0135BDC8; 1 drivers
+v0130DF58_0 .net *"_s17", 0 0, L_0135C3F8; 1 drivers
+v0130E690_0 .net *"_s18", 0 0, L_0135E360; 1 drivers
+v0130E480_0 .net *"_s21", 0 0, L_0135BC68; 1 drivers
+v0130E4D8_0 .net *"_s23", 0 0, L_0135BB60; 1 drivers
+v0130E5E0_0 .net *"_s24", 0 0, L_0135E0F8; 1 drivers
+v0130E3D0_0 .net *"_s27", 0 0, L_0135BF80; 1 drivers
+v0130E530_0 .net *"_s29", 0 0, L_0135C348; 1 drivers
+v0130E6E8_0 .net *"_s3", 0 0, L_0135BE78; 1 drivers
+v0130E740_0 .net *"_s30", 0 0, L_0135E830; 1 drivers
+v0130E588_0 .net *"_s33", 0 0, L_0135C030; 1 drivers
+v0130E798_0 .net *"_s35", 0 0, L_0135C558; 1 drivers
+v0130E7F0_0 .net *"_s36", 0 0, L_0135DA68; 1 drivers
+v0130E638_0 .net *"_s39", 0 0, L_0135C608; 1 drivers
+v0130E428_0 .net *"_s41", 0 0, L_0135C5B0; 1 drivers
+v0130E848_0 .net *"_s42", 0 0, L_0135E910; 1 drivers
+v01346C08_0 .net *"_s45", 0 0, L_0135BC10; 1 drivers
+v01346D10_0 .net *"_s47", 0 0, L_0135BE20; 1 drivers
+v01346DC0_0 .net *"_s49", 0 0, L_0135C710; 1 drivers
+v01346D68_0 .net *"_s5", 0 0, L_0135C190; 1 drivers
+v01346F78_0 .net *"_s51", 0 0, L_0135CDF0; 1 drivers
+v01346EC8_0 .net *"_s53", 0 0, L_0135C8C8; 1 drivers
+v01346BB0_0 .net *"_s55", 0 0, L_0135C768; 1 drivers
+v01346F20_0 .net *"_s57", 0 0, L_0135CC38; 1 drivers
+v01346C60_0 .net *"_s59", 0 0, L_0135CD40; 1 drivers
+v01346FD0_0 .net *"_s6", 0 0, L_0135E2F0; 1 drivers
+v01346E18_0 .net *"_s61", 0 0, L_0135CAD8; 1 drivers
+v01346E70_0 .net *"_s63", 0 0, L_0135C7C0; 1 drivers
+v01347028_0 .net *"_s65", 0 0, L_0135CFA8; 1 drivers
+v01346CB8_0 .net *"_s67", 0 0, L_0135CD98; 1 drivers
+v013466E0_0 .net *"_s69", 0 0, L_0135C920; 1 drivers
+v01346738_0 .net *"_s71", 0 0, L_0135C870; 1 drivers
+v01346108_0 .net *"_s73", 0 0, L_0135CB88; 1 drivers
+v01346790_0 .net *"_s75", 0 0, L_0135C978; 1 drivers
+v01346370_0 .net *"_s77", 0 0, L_0135C660; 1 drivers
+v013464D0_0 .net *"_s79", 0 0, L_0135CF50; 1 drivers
+v01346160_0 .net *"_s81", 0 0, L_0135CBE0; 1 drivers
+v013467E8_0 .net *"_s83", 0 0, L_0135C6B8; 1 drivers
+v01346840_0 .net *"_s85", 0 0, L_0135CEA0; 1 drivers
+v013468F0_0 .net *"_s87", 0 0, L_0135C9D0; 1 drivers
+v01346898_0 .net *"_s89", 0 0, L_0135C818; 1 drivers
+v01346948_0 .net *"_s9", 0 0, L_0135C3A0; 1 drivers
+v013469A0_0 .net *"_s91", 0 0, L_0135CCE8; 1 drivers
+v013469F8_0 .net *"_s93", 0 0, L_0135CA28; 1 drivers
+v013465D8_0 .net *"_s95", 0 0, L_0135CE48; 1 drivers
+v01346B58_0 .net *"_s97", 0 0, L_0135CA80; 1 drivers
+v01346AA8_0 .net *"_s99", 0 0, L_0135CC90; 1 drivers
+v01346210_0 .net "c1", 0 0, L_0135EE58; 1 drivers
+v013463C8_0 .net "c2", 0 0, L_0135F018; 1 drivers
+v013462C0_0 .net "c3", 0 0, L_0135EDE8; 1 drivers
+v01346A50_0 .alias "cin", 0 0, v01352798_2;
+v01346B00_0 .alias "cout", 0 0, v01352320_0;
+RS_013176D4 .resolv tri, L_0135BFD8, L_0135C088, L_0135C240, L_0135BD70;
+v01346318_0 .net8 "g", 3 0, RS_013176D4; 4 drivers
+RS_013176EC .resolv tri, L_0135C4A8, L_0135C500, L_0135BED0, L_0135BBB8;
+v01346528_0 .net8 "p", 3 0, RS_013176EC; 4 drivers
+v013461B8_0 .net "t1", 0 0, L_0135E018; 1 drivers
+v01346420_0 .net "t10", 0 0, L_0135FB78; 1 drivers
+v013460B0_0 .net "t2", 0 0, L_0135DBF0; 1 drivers
+v01346478_0 .net "t3", 0 0, L_0135DCD0; 1 drivers
+v01346580_0 .net "t4", 0 0, L_0135DF00; 1 drivers
+v01346630_0 .net "t5", 0 0, L_0135DF70; 1 drivers
+v01346268_0 .net "t6", 0 0, L_0135DE20; 1 drivers
+v01346688_0 .net "t7", 0 0, L_0135DDE8; 1 drivers
+v01347F80_0 .net "t8", 0 0, L_0135DC98; 1 drivers
+v01347ED0_0 .net "t9", 0 0, L_0135FA98; 1 drivers
+v01347FD8_0 .net "x", 3 0, L_01363040; 1 drivers
+v01347D70_0 .net "y", 3 0, L_01362E30; 1 drivers
+v01347E20_0 .net8 "z", 3 0, RS_01317824; 4 drivers
+L_0135BFD8 .part/pv L_0135E718, 0, 1, 4;
+L_0135BE78 .part L_01363040, 0, 1;
+L_0135C190 .part L_01362E30, 0, 1;
+L_0135C088 .part/pv L_0135E2F0, 1, 1, 4;
+L_0135C3A0 .part L_01363040, 1, 1;
+L_0135C1E8 .part L_01362E30, 1, 1;
+L_0135C240 .part/pv L_0135E130, 2, 1, 4;
+L_0135BDC8 .part L_01363040, 2, 1;
+L_0135C3F8 .part L_01362E30, 2, 1;
+L_0135BD70 .part/pv L_0135E360, 3, 1, 4;
+L_0135BC68 .part L_01363040, 3, 1;
+L_0135BB60 .part L_01362E30, 3, 1;
+L_0135C4A8 .part/pv L_0135E0F8, 0, 1, 4;
+L_0135BF80 .part L_01363040, 0, 1;
+L_0135C348 .part L_01362E30, 0, 1;
+L_0135C500 .part/pv L_0135E830, 1, 1, 4;
+L_0135C030 .part L_01363040, 1, 1;
+L_0135C558 .part L_01362E30, 1, 1;
+L_0135BED0 .part/pv L_0135DA68, 2, 1, 4;
+L_0135C608 .part L_01363040, 2, 1;
+L_0135C5B0 .part L_01362E30, 2, 1;
+L_0135BBB8 .part/pv L_0135E910, 3, 1, 4;
+L_0135BC10 .part L_01363040, 3, 1;
+L_0135BE20 .part L_01362E30, 3, 1;
+L_0135C710 .part RS_013176EC, 0, 1;
+L_0135CDF0 .part RS_013176D4, 0, 1;
+L_0135C8C8 .part RS_013176EC, 1, 1;
+L_0135C768 .part RS_013176EC, 0, 1;
+L_0135CC38 .part RS_013176EC, 1, 1;
+L_0135CD40 .part RS_013176D4, 1, 1;
+L_0135CAD8 .part RS_013176EC, 2, 1;
+L_0135C7C0 .part RS_013176D4, 0, 1;
+L_0135CFA8 .part RS_013176EC, 1, 1;
+L_0135CD98 .part RS_013176EC, 2, 1;
+L_0135C920 .part RS_013176EC, 0, 1;
+L_0135C870 .part RS_013176EC, 1, 1;
+L_0135CB88 .part RS_013176EC, 2, 1;
+L_0135C978 .part RS_013176D4, 2, 1;
+L_0135C660 .part RS_013176EC, 3, 1;
+L_0135CF50 .part RS_013176D4, 1, 1;
+L_0135CBE0 .part RS_013176EC, 2, 1;
+L_0135C6B8 .part RS_013176EC, 3, 1;
+L_0135CEA0 .part RS_013176D4, 0, 1;
+L_0135C9D0 .part RS_013176EC, 1, 1;
+L_0135C818 .part RS_013176EC, 2, 1;
+L_0135CCE8 .part RS_013176EC, 3, 1;
+L_0135CA28 .part RS_013176EC, 0, 1;
+L_0135CE48 .part RS_013176EC, 1, 1;
+L_0135CA80 .part RS_013176EC, 2, 1;
+L_0135CC90 .part RS_013176EC, 3, 1;
+L_0135CEF8 .part RS_013176D4, 0, 1;
+L_01362DD8 .part RS_013176D4, 1, 1;
+L_01363300 .part RS_013176D4, 2, 1;
+L_01362A10 .part RS_013176D4, 3, 1;
+L_013632A8 .part/pv L_0135F168, 0, 1, 4;
+L_01362F38 .part L_01363040, 0, 1;
+L_013630F0 .part L_01362E30, 0, 1;
+L_01362A68 .part/pv L_0135F088, 1, 1, 4;
+L_01362AC0 .part L_01363040, 1, 1;
+L_01362E88 .part L_01362E30, 1, 1;
+L_01362B18 .part/pv L_0135ED78, 2, 1, 4;
+L_01362C78 .part L_01363040, 2, 1;
+L_01362B70 .part L_01362E30, 2, 1;
+L_01362BC8 .part/pv L_0135F1A0, 3, 1, 4;
+L_01363148 .part L_01363040, 3, 1;
+L_01362EE0 .part L_01362E30, 3, 1;
+    .scope S_0130BAF8;
+T_0 ;
+    %vpi_call 2 9 "$dumpfile", "alu.vcd";
+    %vpi_call 2 10 "$dumpvars", 1'sb0, S_0130BAF8;
+    %vpi_call 2 11 "$monitor", $time, " X: %h, Y: %h, Z: %h, sign: %b, zero: %b, carry: %b, parity: %b, overflow: %b", v01352A58_0, v01352168_0, v013521C0_0, v01352A00_0, v01352530_0, v01352320_0, v01352008_0, v01352480_0;
+    %delay 5, 0;
+    %movi 8, 36863, 16;
+    %set/v v01352A58_0, 8, 16;
+    %movi 8, 32768, 16;
+    %set/v v01352168_0, 8, 16;
+    %delay 5, 0;
+    %movi 8, 65534, 16;
+    %set/v v01352A58_0, 8, 16;
+    %movi 8, 2, 16;
+    %set/v v01352168_0, 8, 16;
+    %delay 5, 0;
+    %movi 8, 43690, 16;
+    %set/v v01352A58_0, 8, 16;
+    %movi 8, 21845, 16;
+    %set/v v01352168_0, 8, 16;
+    %delay 5, 0;
+    %vpi_call 2 15 "$finish";
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 5;
+    "N/A";
+    "<interactive>";
+    "alu_tb.v";
+    "alu.v";
+    "adder4_lookahead.v";

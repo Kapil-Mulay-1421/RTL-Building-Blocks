@@ -1,0 +1,156 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_0120B320 .scope module, "reg_bank_tb" "reg_bank_tb" 2 1;
+ .timescale 0 0;
+v01240768_0 .var "clk", 0 0;
+v012407C0_0 .var "dr", 4 0;
+v01240348_0 .var/i "i", 31 0;
+v01240870_0 .var/i "j", 31 0;
+v012406B8_0 .net "rdData1", 31 0, L_0120D4A8; 1 drivers
+v012404A8_0 .net "rdData2", 31 0, L_0120D470; 1 drivers
+v012403A0_0 .var "rst", 0 0;
+v01240608_0 .var "sr1", 4 0;
+v01240818_0 .var "sr2", 4 0;
+v01240450_0 .var "wrData", 31 0;
+v012408C8_0 .var "write", 0 0;
+S_0120B4B8 .scope module, "RB" "reg_bank" 2 8, 3 2, S_0120B320;
+ .timescale 0 0;
+L_0120D4A8 .functor BUFZ 32, L_01240660, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>;
+L_0120D470 .functor BUFZ 32, L_01240920, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>, C4<00000000000000000000000000000000>;
+v0120B8F0_0 .net *"_s0", 31 0, L_01240660; 1 drivers
+v0120BA10_0 .net *"_s4", 31 0, L_01240920; 1 drivers
+v0120BA68_0 .net "clk", 0 0, v01240768_0; 1 drivers
+v0120BAC0_0 .net "dr", 4 0, v012407C0_0; 1 drivers
+v01243DC8_0 .var/i "i", 31 0;
+v01243E20_0 .alias "rdData1", 31 0, v012406B8_0;
+v01243E78_0 .alias "rdData2", 31 0, v012404A8_0;
+v01203710 .array "reg_file", 31 0, 31 0;
+v01203768_0 .net "rst", 0 0, v012403A0_0; 1 drivers
+v012037C0_0 .net "sr1", 4 0, v01240608_0; 1 drivers
+v01232C00_0 .net "sr2", 4 0, v01240818_0; 1 drivers
+v01232C58_0 .net "wrData", 31 0, v01240450_0; 1 drivers
+v01232CB0_0 .net "write", 0 0, v012408C8_0; 1 drivers
+E_012322C0 .event posedge, v0120BA68_0;
+L_01240660 .array/port v01203710, v01240608_0;
+L_01240920 .array/port v01203710, v01240818_0;
+    .scope S_0120B4B8;
+T_0 ;
+    %wait E_012322C0;
+    %load/v 8, v01203768_0, 1;
+    %jmp/0xz  T_0.0, 8;
+    %set/v v01243DC8_0, 0, 32;
+T_0.2 ;
+    %load/v 8, v01243DC8_0, 32;
+   %cmpi/s 8, 32, 32;
+    %jmp/0xz T_0.3, 5;
+    %ix/getv/s 3, v01243DC8_0;
+    %jmp/1 t_0, 4;
+    %ix/load 0, 32, 0; word width
+    %ix/load 1, 0, 0; part off
+    %assign/av v01203710, 0, 0;
+t_0 ;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v01243DC8_0, 32;
+    %set/v v01243DC8_0, 8, 32;
+    %jmp T_0.2;
+T_0.3 ;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/v 8, v01232CB0_0, 1;
+    %jmp/0xz  T_0.4, 8;
+    %load/v 8, v01232C58_0, 32;
+    %ix/getv 3, v0120BAC0_0;
+    %jmp/1 t_1, 4;
+    %ix/load 0, 32, 0; word width
+    %ix/load 1, 0, 0; part off
+    %assign/av v01203710, 0, 8;
+t_1 ;
+T_0.4 ;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_0120B320;
+T_1 ;
+    %set/v v012408C8_0, 0, 1;
+    %set/v v012403A0_0, 0, 1;
+    %set/v v01240768_0, 0, 1;
+    %set/v v01240450_0, 0, 32;
+    %delay 1, 0;
+    %set/v v012403A0_0, 1, 1;
+    %set/v v012408C8_0, 0, 1;
+    %delay 5, 0;
+    %set/v v012403A0_0, 0, 1;
+    %end;
+    .thread T_1;
+    .scope S_0120B320;
+T_2 ;
+    %delay 5, 0;
+    %load/v 8, v01240768_0, 1;
+    %inv 8, 1;
+    %set/v v01240768_0, 8, 1;
+    %jmp T_2;
+    .thread T_2;
+    .scope S_0120B320;
+T_3 ;
+    %delay 12, 0;
+    %set/v v01240348_0, 0, 32;
+T_3.0 ;
+    %load/v 8, v01240348_0, 32;
+   %cmpi/s 8, 32, 32;
+    %jmp/0xz T_3.1, 5;
+    %load/v 8, v01240348_0, 32;
+    %muli 8, 10, 32;
+    %set/v v01240450_0, 8, 32;
+    %load/v 8, v01240348_0, 32;
+    %set/v v012407C0_0, 8, 5;
+    %delay 1, 0;
+    %set/v v012408C8_0, 1, 1;
+    %delay 6, 0;
+    %set/v v012408C8_0, 0, 1;
+    %delay 3, 0;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v01240348_0, 32;
+    %set/v v01240348_0, 8, 32;
+    %jmp T_3.0;
+T_3.1 ;
+    %end;
+    .thread T_3;
+    .scope S_0120B320;
+T_4 ;
+    %delay 20, 0;
+    %set/v v01240870_0, 0, 32;
+T_4.0 ;
+    %load/v 8, v01240870_0, 32;
+   %cmpi/s 8, 32, 32;
+    %jmp/0xz T_4.1, 5;
+    %delay 20, 0;
+    %load/v 8, v01240870_0, 32;
+    %set/v v01240608_0, 8, 5;
+    %load/v 8, v01240870_0, 32;
+    %mov 40, 39, 1;
+    %addi 8, 1, 33;
+    %set/v v01240818_0, 8, 5;
+    %vpi_call 2 40 "$display", $time, " source_1: %2d, data_1: %6d, source_2: %2d, data_2: %6d", v01240608_0, v012406B8_0, v01240818_0, v012404A8_0;
+    %ix/load 0, 2, 0;
+    %load/vp0/s 8, v01240870_0, 32;
+    %set/v v01240870_0, 8, 32;
+    %jmp T_4.0;
+T_4.1 ;
+    %end;
+    .thread T_4;
+    .scope S_0120B320;
+T_5 ;
+    %delay 500, 0;
+    %vpi_call 2 44 "$finish";
+    %end;
+    .thread T_5;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    ".\reg_bank_tb.v";
+    ".\reg_bank.v";

@@ -1,0 +1,87 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_01239AA0 .scope module, "ring_counter_tb" "ring_counter_tb" 2 1;
+ .timescale 0 0;
+P_0123B09C .param/l "N" 2 2, +C4<01000>;
+v012337A8_0 .var "clk", 0 0;
+v01233800_0 .net "count", 7 0, v0123EF48_0; 1 drivers
+v01273070_0 .var "rst", 0 0;
+S_01238D58 .scope module, "DUT" "ring_counter" 2 5, 3 1, S_01239AA0;
+ .timescale 0 0;
+P_0123AFFC .param/l "N" 3 2, +C4<01000>;
+v01231FB0_0 .net "clk", 0 0, v012337A8_0; 1 drivers
+v0123EF48_0 .var "count", 7 0;
+v01233750_0 .net "rst", 0 0, v01273070_0; 1 drivers
+E_0123AF58 .event posedge, v01231FB0_0;
+    .scope S_01238D58;
+T_0 ;
+    %set/v v0123EF48_0, 0, 8;
+    %ix/load 0, 7, 0;
+    %set/x0 v0123EF48_0, 1, 1;
+    %end;
+    .thread T_0;
+    .scope S_01238D58;
+T_1 ;
+    %wait E_0123AF58;
+    %load/v 8, v01233750_0, 1;
+    %jmp/0xz  T_1.0, 8;
+    %ix/load 0, 8, 0;
+    %assign/v0 v0123EF48_0, 0, 0;
+    %ix/load 0, 1, 0;
+    %ix/load 1, 7, 0;
+    %assign/v0/x1 v0123EF48_0, 0, 1;
+    %jmp T_1.1;
+T_1.0 ;
+    %load/v 8, v0123EF48_0, 8;
+    %ix/load 0, 1, 0;
+    %mov 4, 0, 1;
+    %shiftr/i0  8, 8;
+    %ix/load 0, 8, 0;
+    %assign/v0 v0123EF48_0, 0, 8;
+    %load/v 8, v0123EF48_0, 1; Only need 1 of 8 bits
+; Save base=8 wid=1 in lookaside.
+    %ix/load 0, 1, 0;
+    %ix/load 1, 7, 0;
+    %assign/v0/x1 v0123EF48_0, 0, 8;
+T_1.1 ;
+    %jmp T_1;
+    .thread T_1;
+    .scope S_01239AA0;
+T_2 ;
+    %set/v v012337A8_0, 0, 1;
+    %set/v v01273070_0, 0, 1;
+    %movi 8, 32, 7;
+T_2.0 %cmp/s 0, 8, 7;
+    %jmp/0xz T_2.1, 5;
+    %add 8, 1, 7;
+    %delay 5, 0;
+    %load/v 15, v012337A8_0, 1;
+    %inv 15, 1;
+    %set/v v012337A8_0, 15, 1;
+    %jmp T_2.0;
+T_2.1 ;
+    %end;
+    .thread T_2;
+    .scope S_01239AA0;
+T_3 ;
+    %vpi_call 2 18 "$dumpfile", "ring_counter.vcd";
+    %vpi_call 2 19 "$dumpvars", 1'sb0, S_01239AA0;
+    %vpi_call 2 20 "$monitor", $time, " clk: %b, rst: %b, count: %8b", v012337A8_0, v01273070_0, v01233800_0;
+    %delay 100, 0;
+    %set/v v01273070_0, 1, 1;
+    %delay 20, 0;
+    %set/v v01273070_0, 0, 1;
+    %delay 20, 0;
+    %vpi_call 2 23 "$finish";
+    %end;
+    .thread T_3;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    ".\ring_counter_tb.v";
+    ".\ring_counter.v";

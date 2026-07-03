@@ -1,0 +1,131 @@
+#! /c/iverilog/bin/vvp
+:ivl_version "0.9.7 " "(v0_9_7)";
+:vpi_time_precision + 0;
+:vpi_module "system";
+:vpi_module "v2005_math";
+:vpi_module "va_math";
+S_011F7D08 .scope module, "ram_tb" "ram_tb" 2 1;
+ .timescale 0 0;
+P_011FCCA4 .param/l "ADDRESS_SIZE" 2 2, +C4<01010>;
+P_011FCCB8 .param/l "MEMORY_SIZE" 2 2, +C4<010000000000>;
+P_011FCCCC .param/l "WORD_SIZE" 2 2, +C4<01000>;
+L_011FE480 .functor AND 1, v01230420_0, v012304D0_0, C4<1>, C4<1>;
+RS_01233FCC .resolv tri, L_012309F8, L_01230AA8, C4<zzzzzzzz>, C4<zzzzzzzz>;
+v01230948_0 .net8 "Bus", 7 0, RS_01233FCC; 2 drivers
+v012309A0_0 .net *"_s0", 0 0, L_011FE480; 1 drivers
+v01230898_0 .net *"_s2", 7 0, C4<zzzzzzzz>; 0 drivers
+v01230A50_0 .var "addr", 9 0;
+v01230420_0 .var "cs", 0 0;
+v01230688_0 .var "data_drive", 7 0;
+v01230478_0 .var/i "i", 31 0;
+v01230580_0 .var "rd", 0 0;
+v012308F0_0 .var/i "seed", 31 0;
+v012304D0_0 .var "wr", 0 0;
+L_012309F8 .functor MUXZ 8, C4<zzzzzzzz>, v01230688_0, L_011FE480, C4<>;
+S_011F8500 .scope module, "DUT" "ram" 2 10, 3 1, S_011F7D08;
+ .timescale 0 0;
+P_011FCD34 .param/l "ADDRESS_SIZE" 3 2, +C4<01010>;
+P_011FCD48 .param/l "MEMORY_SIZE" 3 2, +C4<010000000000>;
+P_011FCD5C .param/l "WORD_SIZE" 3 2, +C4<01000>;
+L_011FE4F0 .functor AND 1, v01230420_0, v01230580_0, C4<1>, C4<1>;
+L_011FE640 .functor AND 1, v01230420_0, v012304D0_0, C4<1>, C4<1>;
+L_011FE678 .functor BUFZ 8, L_01230370, C4<00000000>, C4<00000000>, C4<00000000>;
+v011FEAA0_0 .alias "Bus", 7 0, v01230948_0;
+v011FE940_0 .net *"_s0", 0 0, L_011FE4F0; 1 drivers
+v011FE7E0_0 .net *"_s12", 7 0, L_01230370; 1 drivers
+v011FED98_0 .net *"_s2", 7 0, C4<zzzzzzzz>; 0 drivers
+v011F40B8_0 .net *"_s6", 0 0, L_011FE640; 1 drivers
+v01232070_0 .net *"_s8", 7 0, C4<zzzzzzzz>; 0 drivers
+v011FEED8_0 .net "address", 9 0, v01230A50_0; 1 drivers
+v011FEF30_0 .net "cs", 0 0, v01230420_0; 1 drivers
+v011FEF88_0 .net "data_in", 7 0, L_01230528; 1 drivers
+v011F3708_0 .net "data_out", 7 0, L_011FE678; 1 drivers
+v011F3760 .array "mem", 0 1023, 7 0;
+v011F37B8_0 .net "rd", 0 0, v01230580_0; 1 drivers
+v012303C8_0 .net "wr", 0 0, v012304D0_0; 1 drivers
+E_011FB2B8 .event edge, v012303C8_0, v011FEF30_0, v011FEF88_0, v011FEED8_0;
+L_01230AA8 .functor MUXZ 8, C4<zzzzzzzz>, L_011FE678, L_011FE4F0, C4<>;
+L_01230528 .functor MUXZ 8, C4<zzzzzzzz>, RS_01233FCC, L_011FE640, C4<>;
+L_01230370 .array/port v011F3760, v01230A50_0;
+    .scope S_011F8500;
+T_0 ;
+    %wait E_011FB2B8;
+    %load/v 8, v012303C8_0, 1;
+    %load/v 9, v011FEF30_0, 1;
+    %and 8, 9, 1;
+    %jmp/0xz  T_0.0, 8;
+    %load/v 8, v011FEF88_0, 8;
+    %ix/getv 3, v011FEED8_0;
+   %jmp/1 t_0, 4;
+   %ix/load 1, 0, 0;
+   %set/av v011F3760, 8, 8;
+t_0 ;
+T_0.0 ;
+    %jmp T_0;
+    .thread T_0, $push;
+    .scope S_011F7D08;
+T_1 ;
+    %movi 8, 21, 32;
+    %set/v v012308F0_0, 8, 32;
+    %end;
+    .thread T_1;
+    .scope S_011F7D08;
+T_2 ;
+    %vpi_call 2 15 "$dumpfile", "ram.vcd";
+    %vpi_call 2 16 "$dumpvars", 1'sb0, S_011F7D08;
+    %set/v v01230580_0, 0, 1;
+    %set/v v012304D0_0, 0, 1;
+    %set/v v01230420_0, 0, 1;
+    %set/v v01230478_0, 0, 32;
+T_2.0 ;
+    %load/v 8, v01230478_0, 32;
+   %cmpi/s 8, 1024, 32;
+    %jmp/0xz T_2.1, 5;
+    %load/v 8, v01230478_0, 32;
+    %set/v v01230A50_0, 8, 10;
+    %load/v 8, v01230478_0, 32;
+    %muli 8, 17, 32;
+    %movi 40, 256, 32;
+    %mod/s 8, 40, 32;
+    %set/v v01230688_0, 8, 8;
+    %set/v v01230580_0, 0, 1;
+    %set/v v01230420_0, 1, 1;
+    %set/v v012304D0_0, 1, 1;
+    %delay 2, 0;
+    %set/v v01230420_0, 0, 1;
+    %set/v v012304D0_0, 0, 1;
+    %vpi_call 2 24 "$display", "In-memory: %2h, data: %2h", &A<v011F3760, v01230A50_0 >, v011FEF88_0;
+    %delay 1, 0;
+    %ix/load 0, 1, 0;
+    %load/vp0/s 8, v01230478_0, 32;
+    %set/v v01230478_0, 8, 32;
+    %jmp T_2.0;
+T_2.1 ;
+    %movi 8, 25, 6;
+T_2.2 %cmp/s 0, 8, 6;
+    %jmp/0xz T_2.3, 5;
+    %add 8, 1, 6;
+    %set/v v01230688_0, 3, 8;
+    %delay 2, 0;
+    %vpi_func 2 30 "$random", 14, 32, v012308F0_0;
+    %movi 46, 1024, 32;
+    %mod/s 14, 46, 32;
+    %set/v v01230A50_0, 14, 10;
+    %set/v v012304D0_0, 0, 1;
+    %set/v v01230420_0, 1, 1;
+    %set/v v01230580_0, 1, 1;
+    %delay 2, 0;
+    %vpi_call 2 33 "$display", "Address: %5d, Data: %4d", v01230A50_0, v01230948_0;
+    %set/v v01230420_0, 0, 1;
+    %set/v v01230580_0, 0, 1;
+    %delay 1, 0;
+    %jmp T_2.2;
+T_2.3 ;
+    %end;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    ".\ram_tb.v";
+    ".\ram.v";
